@@ -32,3 +32,8 @@ create policy "config read" on public.app_config for select to authenticated usi
 
 -- TMDB-Schlüssel eintragen: Zeile unten anpassen (DEIN_TMDB_SCHLUESSEL ersetzen), dann nur diese Zeile markieren und Run.
 -- insert into public.app_config (key, value) values ('tmdb', 'DEIN_TMDB_SCHLUESSEL') on conflict (key) do update set value = excluded.value;
+
+-- Neue Supabase-Projekte vergeben keine Tabellenrechte automatisch:
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.user_data to authenticated;
+grant select on public.app_config to authenticated;
