@@ -305,7 +305,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <div class="toast" id="toast"></div>
 
 <script>
-{
+function bootApp(){
 /* ---------- i18n ---------- */
 const T={
 de:{home:'Start',watch:'Meine Liste',comm:'Community',mine:'Ich',edit:'Bearbeiten',done:'Fertig',cancel:'Abbrechen',close:'Schließen',save:'Sichern',
@@ -337,7 +337,7 @@ me_watched:'Gesehen',me_read:'Gelesen',me_avg:'Ø Bewertung',me_reviews:'Rezensi
 keyTitle:'TMDB verbinden',keyText:'Für Filme und Serien braucht Plotted. einen kostenlosen TMDB-Schlüssel. Bücher funktionieren schon.',keyBtn:'Schlüssel eintragen',badKeyTitle:'TMDB-Schlüssel funktioniert nicht',badKeyText:'Prüfe den Schlüssel in den Einstellungen. Du kannst den kurzen API Key oder den langen Read Access Token nehmen.',
 loadErr:'Konnte gerade nicht geladen werden. Bist du online?',retry:'Erneut versuchen',noDesc:'Keine Beschreibung vorhanden.',moreAt:'Mehr bei {s} ↗',searchHint:'Suche nach Filmen, Serien, Büchern, Autor:innen oder ISBN.',
 actEmptyT:'Willkommen bei Plotted.',actEmpty:'Suche oben nach einem Titel oder scanne den Barcode eines Buchs oder einer DVD, um deine Liste zu starten.',a_y_added:'Auf die Watchlist gesetzt',a_y_addedR:'Auf die Leseliste gesetzt',
-dataSrc:'Datenquellen',keyPh:'TMDB API-Schlüssel',keyHelp:'Kostenlos erhältlich unter',gbPh:'Google-Books-Schlüssel (optional)',gbHelp:'Optional: bessere Treffer für deutsche Bücher. Ohne Schlüssel nutzt Plotted. Open Library.',attrShort:'Daten: TMDB, Open Library',
+dataSrc:'Datenquellen',keyPh:'TMDB API-Schlüssel',keyHelp:'Kostenlos erhältlich unter',gbPh:'Google-Books-Schlüssel (optional)',account:'Konto',synced:'Synchronisiert',logout:'Abmelden',gbHelp:'Optional: bessere Treffer für deutsche Bücher. Ohne Schlüssel nutzt Plotted. Open Library.',attrShort:'Daten: TMDB, Open Library',
 attr:'Film- und Seriendaten von TMDB. Diese App nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. Buchdaten von Google Books und Open Library.',
 scanPhoto:'Stattdessen ein Foto aufnehmen',scanStarting:'Kamera startet …',scanNoCam:'Live-Kamera nicht verfügbar. Nimm ein Foto vom Barcode auf.',scanDenied:'Kein Kamerazugriff. Erlaube ihn in den iPhone-Einstellungen unter Safari → Kamera, oder nimm ein Foto auf.',
 lookup:'Code {c} erkannt, suche Titel …',scanDvd:'Gefunden: „{x}“. Welcher Titel ist es?',scanUnknownB:'Zur ISBN {c} wurde kein Buch gefunden.',scanTitleSearch:'Nach Titel suchen',scanDvdAsk:'DVD/Blu-ray erkannt ({c}). Für Filmcodes gibt es keine frei nutzbare Datenbank, gib kurz den Titel ein:',scanDvdPh:'Filmtitel',pl_seen:'{n} gesehen',pl_read:'{n} gelesen',pl_avg:'Ø {v}',pl_rev:'{n} Rezensionen',themeDark:'Dunkel',themeLight:'Hell',themeSys:'Wie iPhone',a_rate:'Bewerten',a_fav:'Favorit',a_share:'Teilen',a_ni:'Kein Interesse',niOn:'Wird dir nicht mehr empfohlen',niOff:'Wieder sichtbar',niBanner:'Als „nicht interessiert“ markiert. Wird dir nicht mehr empfohlen.',undo:'Rückgängig',copied:'In die Zwischenablage kopiert',shareFail:'Teilen ist hier nicht möglich',shareText:'Schau dir „{t}“ an – {k} von {b} ({y}). Entdeckt auf Plotted.',niList:'Nicht interessiert',emptyNi:'Du hast keine Titel ausgeblendet.',niFoot:'Diese Titel tauchen nicht mehr in „Für dich“, Kino, Neuerscheinungen und Genres auf. Tippe einen an, um das rückgängig zu machen.',
@@ -371,13 +371,13 @@ me_watched:'Watched',me_read:'Read',me_avg:'Avg. rating',me_reviews:'Reviews',my
 keyTitle:'Connect TMDB',keyText:'Plotted. needs a free TMDB key for movies and shows. Books already work.',keyBtn:'Enter key',badKeyTitle:'TMDB key doesn’t work',badKeyText:'Check the key in Settings. Both the short API key and the long read access token work.',
 loadErr:'Couldn’t load right now. Are you online?',retry:'Try again',noDesc:'No description available.',moreAt:'More on {s} ↗',searchHint:'Search movies, shows, books, authors or ISBN.',
 actEmptyT:'Welcome to Plotted.',actEmpty:'Search for a title above or scan the barcode on a book or DVD to start your list.',a_y_added:'Added to Watchlist',a_y_addedR:'Added to Reading List',
-dataSrc:'Data sources',keyPh:'TMDB API key',keyHelp:'Get one for free at',gbPh:'Google Books key (optional)',gbHelp:'Optional: better results for German books. Without a key Plotted. uses Open Library.',attrShort:'Data: TMDB, Open Library',
+dataSrc:'Data sources',keyPh:'TMDB API key',keyHelp:'Get one for free at',gbPh:'Google Books key (optional)',account:'Account',synced:'Synced',logout:'Sign Out',gbHelp:'Optional: better results for German books. Without a key Plotted. uses Open Library.',attrShort:'Data: TMDB, Open Library',
 attr:'Movie and TV data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Book data from Google Books and Open Library.',
 scanPhoto:'Take a photo instead',scanStarting:'Starting camera …',scanNoCam:'Live camera unavailable. Take a photo of the barcode instead.',scanDenied:'No camera access. Allow it in iPhone Settings → Safari → Camera, or take a photo.',
 lookup:'Code {c} detected, looking it up …',scanDvd:'Found: “{x}”. Which title is it?',scanUnknownB:'No book found for ISBN {c}.',scanTitleSearch:'Search by title',scanDvdAsk:'DVD/Blu-ray detected ({c}). There’s no free database for movie barcodes, so type the title:',scanDvdPh:'Movie title',pl_seen:'{n} watched',pl_read:'{n} read',pl_avg:'avg {v}',pl_rev:'{n} reviews',themeDark:'Dark',themeLight:'Light',themeSys:'Match iPhone',a_rate:'Rate',a_fav:'Favorite',a_share:'Share',a_ni:'Not Interested',niOn:'Won’t be recommended anymore',niOff:'Visible again',niBanner:'Marked as not interested. It won’t be recommended to you.',undo:'Undo',copied:'Copied to clipboard',shareFail:'Sharing isn’t available here',shareText:'Check out “{t}” – {k} by {b} ({y}). Found on Plotted.',niList:'Not Interested',emptyNi:'You haven’t hidden any titles.',niFoot:'These titles no longer appear in For You, theaters, new releases and genres. Tap one to undo.',
 g:{drama:'Drama',thriller:'Thriller',scifi:'Sci-Fi',comedy:'Comedy',crime:'Crime',fantasy:'Fantasy',docu:'Nonfiction & Docs',romance:'Romance',history:'Historical',family:'Family'}}};
 
-const store={get(k,d){try{const v=localStorage.getItem('mh_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mh_'+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('mh_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mh_'+k,JSON.stringify(v))}catch(e){}window.PA?.dirty(k)}};
 let langPref=store.get('lang','auto');
 let theme=store.get('theme','dark');
 const applyTheme=()=>{const r=document.documentElement;theme==='system'?delete r.dataset.theme:r.dataset.theme=theme;
@@ -822,7 +822,7 @@ const listRows=arr=>`<div class="grp res">${arr.map(x=>`<div class="li" data-ope
 
 /* ---------- Einstellungen & Startseite bearbeiten ---------- */
 function openSettings(){
-  sheet(t('settings'),`<div class="gl">${t('profileSec')}</div><div class="grp"><label class="li"><span style="width:5em">${t('profileName')}</span><input class="inp" id="pName" style="background:none;padding:0;flex:1" maxlength="30" placeholder="${t('you')}" value="${esc(myName)}"></label></div>
+  sheet(t('settings'),`${window.PA?.user?`<div class="gl">${t('account')}</div><div class="grp"><div class="li"><span class="lt">${esc(window.PA.user.email)}</span><span class="cap2">${t('synced')}</span></div><button class="li" id="logoutBtn" style="width:100%;color:var(--red)">${t('logout')}</button></div>`:''}<div class="gl">${t('profileSec')}</div><div class="grp"><label class="li"><span style="width:5em">${t('profileName')}</span><input class="inp" id="pName" style="background:none;padding:0;flex:1" maxlength="30" placeholder="${t('you')}" value="${esc(myName)}"></label></div>
   <div class="gl">${t('appearance')}</div><div class="seg" id="segT">${['dark','light','system'].map(k=>`<button data-th="${k}" class="${theme===k?'on':''}">${t(k==='dark'?'themeDark':k==='light'?'themeLight':'themeSys')}</button>`).join('')}</div>
   <div class="gl">${t('language')}</div><div class="seg" id="seg">${['auto','de','en'].map(k=>`<button data-lang="${k}" class="${langPref===k?'on':''}">${k==='auto'?t('auto'):k==='de'?'Deutsch':'English'}</button>`).join('')}</div>
   <div class="gl">${t('dataSrc')}</div><div class="grp"><label class="li"><span style="width:5em">TMDB</span><input class="inp" id="tmKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="background:none;padding:0;flex:1" placeholder="${t('keyPh')}" value="${esc(tmdbKey)}"></label></div>
@@ -833,6 +833,7 @@ function openSettings(){
   <div class="gl">${t('dataSec')}</div><div class="grp"><button class="li" id="resetAll" style="width:100%;color:var(--red)">${t('resetData')}</button></div>
   <div class="gf" style="margin-top:16px">${t('attr')}</div>
   <div class="gf" style="text-align:center;margin-top:4px">${t('version')}</div>`);
+  $('logoutBtn')&&($('logoutBtn').onclick=()=>window.PA.logout());
   $('gbKey').onchange=e=>{gbKey=e.target.value.trim();store.set('gbkey',gbKey);resetData();toast(t('saved'))};
   $('tmKey').onchange=e=>{tmdbKey=e.target.value.trim();store.set('tmdb',tmdbKey);resetData();toast(t('saved'));render()};
   $('segT').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;theme=b.dataset.th;store.set('theme',theme);applyTheme();openSettings()};
@@ -982,6 +983,123 @@ addEventListener('scroll',onScroll,{passive:true});
 render();
 }
 </script>
+<style>
+#auth{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow-y:auto}
+#auth .in{width:100%;max-width:400px;margin:0 auto}
+#auth h1{font-size:44px;letter-spacing:-.04em;margin:0}#auth h1 span{color:var(--blue)}
+#auth .tag{color:var(--ink2);margin:6px 0 28px;font-size:17px}
+#auth form{display:grid;gap:10px}
+#auth .inp{background:var(--card);height:50px;border-radius:12px;padding:0 14px}
+#auth .err{color:var(--red);font-size:15px;min-height:1.3em}
+#auth .ok{color:var(--green);font-size:15px}
+#auth .alt{display:flex;justify-content:space-between;margin-top:14px;font-size:15px}
+#auth .alt button{color:var(--blue);min-height:44px}
+#auth .seg{margin-bottom:14px}
+#auth .btnp[disabled]{opacity:.6}
+</style>
+<script src="config.js"></script>
+<script>
+/* ---------- Konten (Supabase): Anmelden, Registrieren, Daten zwischen Geräten abgleichen ---------- */
+{
+const CFG=window.PLOTTED_CONFIG||{},ls=localStorage;
+const KEYS=['wl','hist','fav','ni','items','name','order','hidden','theme','lang','wv'];
+const de=(()=>{try{const l=JSON.parse(ls.getItem('mh_lang')||'"auto"');return l==='auto'?(navigator.language||'de').toLowerCase().startsWith('de'):l==='de'}catch(_){return true}})();
+const A=de?{tag:'Filme, Serien und Bücher. Merken, bewerten, entdecken.',in:'Anmelden',up:'Konto erstellen',name:'Dein Name',mail:'E-Mail',pw:'Passwort',pw2:'Neues Passwort (mind. 8 Zeichen)',forgot:'Passwort vergessen?',
+  sendReset:'Link zum Zurücksetzen senden',resetSent:'Wir haben dir eine E-Mail mit einem Link geschickt.',confirm:'Fast geschafft: Bestätige deine E-Mail über den Link, den wir dir geschickt haben. Danach hier anmelden.',
+  setPw:'Neues Passwort speichern',pwSaved:'Passwort geändert. Du bist angemeldet.',back:'Zurück',busy:'Einen Moment …',
+  e_cred:'E-Mail oder Passwort stimmt nicht.',e_exists:'Für diese E-Mail gibt es schon ein Konto.',e_short:'Das Passwort braucht mindestens 8 Zeichen.',e_confirm:'Bitte bestätige zuerst deine E-Mail.',e_net:'Keine Verbindung. Bist du online?',e_lib:'Anmeldung konnte nicht geladen werden. Bist du online?'}
+ :{tag:'Movies, shows and books. Save, rate, discover.',in:'Sign In',up:'Create Account',name:'Your name',mail:'Email',pw:'Password',pw2:'New password (min. 8 characters)',forgot:'Forgot password?',
+  sendReset:'Send reset link',resetSent:'We sent you an email with a link.',confirm:'Almost there: confirm your email with the link we sent you, then sign in here.',
+  setPw:'Save new password',pwSaved:'Password changed. You’re signed in.',back:'Back',busy:'One moment …',
+  e_cred:'Email or password is incorrect.',e_exists:'An account with this email already exists.',e_short:'The password needs at least 8 characters.',e_confirm:'Please confirm your email first.',e_net:'No connection. Are you online?',e_lib:'Couldn’t load sign-in. Are you online?'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const errText=e=>{const m=(e?.message||'').toLowerCase();
+  if(m.includes('invalid login'))return A.e_cred;if(m.includes('already registered')||m.includes('already been registered'))return A.e_exists;
+  if(m.includes('password')&&(m.includes('least')||m.includes('short')))return A.e_short;if(m.includes('not confirmed'))return A.e_confirm;
+  if(m.includes('fetch')||m.includes('network'))return A.e_net;return e?.message||A.e_net};
+
+let sb=null,user=null,booted=false,pushT=null;
+const PA=window.PA={user:null,configured:!!(CFG.supabaseUrl&&CFG.supabaseKey),
+  dirty(k){if(!user||!KEYS.includes(k))return;ls.setItem('mh__dirty','1');clearTimeout(pushT);pushT=setTimeout(push,1200)},
+  async logout(){try{await push()}catch(_){}try{await sb.auth.signOut()}catch(_){}
+    KEYS.forEach(k=>ls.removeItem('mh_'+k));['mh__uid','mh__dirty','mh__sync'].forEach(k=>ls.removeItem(k));location.hash='';location.reload()}};
+
+function snapshot(){const d={};for(const k of KEYS){const v=ls.getItem('mh_'+k);if(v!=null)try{d[k]=JSON.parse(v)}catch(_){}}return d}
+async function push(){if(!user)return;clearTimeout(pushT);const ts=new Date().toISOString();
+  const {error}=await sb.from('user_data').upsert({user_id:user.id,data:snapshot(),updated_at:ts});
+  if(!error){ls.removeItem('mh__dirty');ls.setItem('mh__sync',String(Date.parse(ts)))}}
+async function pull(){const {data,error}=await sb.from('user_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;if(!data)return false;
+  KEYS.forEach(k=>{if(k in data.data)ls.setItem('mh_'+k,JSON.stringify(data.data[k]));else ls.removeItem('mh_'+k)});
+  ls.setItem('mh__sync',String(Date.parse(data.updated_at)));return true}
+async function remoteTs(){const {data}=await sb.from('user_data').select('updated_at').eq('user_id',user.id).maybeSingle();return data?Date.parse(data.updated_at):0}
+
+async function start(u){
+  user=PA.user=u;
+  const sameUser=ls.getItem('mh__uid')===u.id;
+  if(!sameUser){KEYS.forEach(k=>ls.removeItem('mh_'+k));ls.removeItem('mh__dirty');ls.removeItem('mh__sync')}
+  ls.setItem('mh__uid',u.id);ls.setItem('mh_v','2');
+  try{
+    if(sameUser&&ls.getItem('mh__dirty'))await push();
+    else{const had=await pull();if(!had){if(u.user_metadata?.name&&!ls.getItem('mh_name'))ls.setItem('mh_name',JSON.stringify(u.user_metadata.name));await push()}}
+  }catch(_){/* offline: mit lokalen Daten starten */}
+  try{const {data}=await sb.from('app_config').select('key,value');(data||[]).forEach(r=>{if(r.key==='tmdb'&&r.value)ls.setItem('mh_tmdb',JSON.stringify(r.value))})}catch(_){}
+  document.getElementById('auth')?.remove();
+  if(!booted){booted=true;bootApp()}
+}
+/* Änderungen anderer Geräte übernehmen, wenn die App wieder in den Vordergrund kommt */
+document.addEventListener('visibilitychange',async()=>{
+  if(!user)return;
+  if(document.visibilityState==='hidden'){if(ls.getItem('mh__dirty'))push().catch(()=>{});return}
+  if(ls.getItem('mh__dirty'))return;
+  try{const r=await remoteTs();if(r>(+ls.getItem('mh__sync')||0)){await pull();location.reload()}}catch(_){}
+});
+
+function screen(mode,msg){
+  let el=document.getElementById('auth');if(!el){el=document.createElement('div');el.id='auth';document.body.appendChild(el)}
+  const f=mode==='reset'?`<form id="af"><input class="inp" id="aMail" type="email" autocomplete="email" placeholder="${A.mail}" required><button class="btnp" id="aGo">${A.sendReset}</button></form><div class="alt"><button data-m="in">${A.back}</button></div>`
+   :mode==='newpw'?`<form id="af"><input class="inp" id="aPw" type="password" autocomplete="new-password" minlength="8" placeholder="${A.pw2}" required><button class="btnp" id="aGo">${A.setPw}</button></form>`
+   :`<div class="seg"><button data-m="in" class="${mode==='in'?'on':''}">${A.in}</button><button data-m="up" class="${mode==='up'?'on':''}">${A.up}</button></div>
+     <form id="af">${mode==='up'?`<input class="inp" id="aName" autocomplete="given-name" placeholder="${A.name}" maxlength="30" required>`:''}
+     <input class="inp" id="aMail" type="email" autocomplete="email" autocapitalize="off" placeholder="${A.mail}" required>
+     <input class="inp" id="aPw" type="password" autocomplete="${mode==='up'?'new-password':'current-password'}" ${mode==='up'?'minlength="8"':''} placeholder="${A.pw}" required>
+     <button class="btnp" id="aGo">${mode==='up'?A.up:A.in}</button></form>
+     ${mode==='in'?`<div class="alt"><span></span><button data-m="reset">${A.forgot}</button></div>`:''}`;
+  el.innerHTML=`<div class="in"><h1>Plotted<span>.</span></h1><p class="tag">${A.tag}</p>${f}<p class="${msg?.ok?'ok':'err'}" id="aMsg">${esc(msg?.t||'')}</p></div>`;
+  el.querySelector('.seg')&&(el.querySelector('.seg').style.gridTemplateColumns='repeat(2,minmax(0,1fr))');
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.preventDefault();screen(b.dataset.m)});
+  const say=(t,ok)=>{const m=document.getElementById('aMsg');m.className=ok?'ok':'err';m.textContent=t};
+  document.getElementById('af').onsubmit=async e=>{e.preventDefault();const go=document.getElementById('aGo'),txt=go.textContent;go.disabled=true;go.textContent=A.busy;say('');
+    const v=id=>document.getElementById(id)?.value.trim();
+    try{
+      if(mode==='in'){const {data,error}=await sb.auth.signInWithPassword({email:v('aMail'),password:document.getElementById('aPw').value});if(error)throw error;return start(data.user)}
+      if(mode==='up'){const pw=document.getElementById('aPw').value;if(pw.length<8)throw new Error('password too short, at least 8');
+        const {data,error}=await sb.auth.signUp({email:v('aMail'),password:pw,options:{data:{name:v('aName')},emailRedirectTo:location.origin+location.pathname}});
+        if(error)throw error;if(data.session){ls.setItem('mh_name',JSON.stringify(v('aName')));return start(data.user)}
+        return screen('in',{t:A.confirm,ok:1})}
+      if(mode==='reset'){const {error}=await sb.auth.resetPasswordForEmail(v('aMail'),{redirectTo:location.origin+location.pathname});if(error)throw error;return say(A.resetSent,1)}
+      if(mode==='newpw'){const {data,error}=await sb.auth.updateUser({password:document.getElementById('aPw').value});if(error)throw error;return start(data.user)}
+    }catch(err){say(errText(err))}finally{go.disabled=false;go.textContent=txt}};
+}
+
+function loadLib(){return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+
+(async()=>{
+  if(!PA.configured){booted=true;return bootApp()}
+  try{await loadLib()}catch(_){
+    if(ls.getItem('mh__uid')){booted=true;return bootApp()} /* offline, aber schon einmal angemeldet */
+    return screen('in',{t:A.e_lib})}
+  sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'plotted-auth'}});
+  let recovering=false;
+  sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;screen('newpw')}});
+  const {data:{session}}=await sb.auth.getSession();
+  if(recovering)return;
+  if(session?.user)return start(session.user);
+  screen('in');
+})();
+}
+</script>
+
 <script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!self.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

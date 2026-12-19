@@ -8,3 +8,11 @@ Webapp für Filme, Serien und Bücher: Startseite, Meine Liste (Watchlist/Leseli
 
 ## Auf dem iPhone installieren
 Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
+
+## Konten (Supabase)
+1. Supabase-Projekt anlegen, im SQL Editor `supabase.sql` ausführen.
+2. TMDB-Schlüssel per SQL in `app_config` eintragen (siehe letzte Zeile in `supabase.sql`).
+3. Project URL und anon/publishable key in `config.js` eintragen.
+4. Unter Authentication → URL Configuration die Site URL auf die GitHub-Pages-Adresse setzen.
+
+Jede Person sieht nur ihre eigenen Listen. Daten werden zwischen Geräten abgeglichen.
