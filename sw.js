@@ -1,5 +1,5 @@
 // Offline-Cache für die App-Hülle. Daten (TMDB, Bücher) cacht die App selbst.
-const CACHE = 'plotted-v4';
+const CACHE = 'plotted-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './config.js', './icon-180.png', './icon-192.png', './icon-512.png',
   'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

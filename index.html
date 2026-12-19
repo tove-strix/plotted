@@ -257,6 +257,9 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .scanbox{border:2px dashed var(--ink3);border-radius:16px;padding:28px 16px;text-align:center;margin-bottom:12px}
 .scanbox svg{margin:0 auto 10px;color:var(--blue)}
 .cam{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.cam .torch{position:absolute;right:10px;bottom:10px;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;z-index:3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cam .torch.on{background:var(--blue);color:var(--onacc)}
+.cam .torch[hidden]{display:none}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam .aim{position:absolute;left:12%;right:12%;top:36%;bottom:36%;border:2px solid var(--blue);border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
 .inp{width:100%;height:44px;border-radius:10px;border:0;background:var(--card);color:var(--ink);font:inherit;font-size:17px;padding:0 12px}
@@ -341,7 +344,7 @@ actEmptyT:'Willkommen bei Plotted.',actEmpty:'Suche oben nach einem Titel oder s
 dataSrc:'Datenquellen',keyPh:'TMDB API-Schlüssel',keyHelp:'Kostenlos erhältlich unter',gbPh:'Google-Books-Schlüssel (optional)',account:'Konto',synced:'Synchronisiert',logout:'Abmelden',gbHelp:'Optional: bessere Treffer für deutsche Bücher. Ohne Schlüssel nutzt Plotted. Open Library.',attrShort:'Daten: TMDB, Deutsche Nationalbibliothek, Open Library',
 attr:'Film- und Seriendaten von TMDB. Diese App nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. Buchdaten von der Deutschen Nationalbibliothek, Open Library und Google Books.',
 scanPhoto:'Stattdessen ein Foto aufnehmen',scanStarting:'Kamera startet …',scanNoCam:'Live-Kamera nicht verfügbar. Nimm ein Foto vom Barcode auf.',scanDenied:'Kein Kamerazugriff. Erlaube ihn in den iPhone-Einstellungen unter Safari → Kamera, oder nimm ein Foto auf.',
-lookup:'Code {c} erkannt, suche Titel …',scanDvd:'Gefunden: „{x}“. Welcher Titel ist es?',scanUnknownB:'Zur ISBN {c} wurde kein Buch gefunden.',scanTitleSearch:'Nach Titel suchen',scanDvdAsk:'DVD/Blu-ray erkannt ({c}). Für Filmcodes gibt es keine frei nutzbare Datenbank, gib kurz den Titel ein:',scanDvdPh:'Filmtitel',pl_seen:'{n} gesehen',pl_read:'{n} gelesen',pl_avg:'Ø {v}',pl_rev:'{n} Rezensionen',themeDark:'Dunkel',themeLight:'Hell',themeSys:'Wie iPhone',a_rate:'Bewerten',a_fav:'Favorit',a_share:'Teilen',a_ni:'Kein Interesse',niOn:'Wird dir nicht mehr empfohlen',niOff:'Wieder sichtbar',niBanner:'Als „nicht interessiert“ markiert. Wird dir nicht mehr empfohlen.',undo:'Rückgängig',copied:'In die Zwischenablage kopiert',shareFail:'Teilen ist hier nicht möglich',shareText:'Schau dir „{t}“ an – {k} von {b} ({y}). Entdeckt auf Plotted.',niList:'Nicht interessiert',emptyNi:'Du hast keine Titel ausgeblendet.',niFoot:'Diese Titel tauchen nicht mehr in „Für dich“, Kino, Neuerscheinungen und Genres auf. Tippe einen an, um das rückgängig zu machen.',
+lookup:'Code {c} erkannt, suche Titel …',scanDvd:'Gefunden: „{x}“. Welcher Titel ist es?',scanUnknownB:'Zur ISBN {c} wurde kein Buch gefunden.',scanTitleSearch:'Nach Titel suchen',torch:'Taschenlampe',torchNo:'Die Taschenlampe lässt sich hier nicht einschalten. Halte das Buch näher an eine Lampe.',scanDvdAsk:'DVD/Blu-ray erkannt ({c}). Für Filmcodes gibt es keine frei nutzbare Datenbank, gib kurz den Titel ein:',scanDvdPh:'Filmtitel',pl_seen:'{n} gesehen',pl_read:'{n} gelesen',pl_avg:'Ø {v}',pl_rev:'{n} Rezensionen',themeDark:'Dunkel',themeLight:'Hell',themeSys:'Wie iPhone',a_rate:'Bewerten',a_fav:'Favorit',a_share:'Teilen',a_ni:'Kein Interesse',niOn:'Wird dir nicht mehr empfohlen',niOff:'Wieder sichtbar',niBanner:'Als „nicht interessiert“ markiert. Wird dir nicht mehr empfohlen.',undo:'Rückgängig',copied:'In die Zwischenablage kopiert',shareFail:'Teilen ist hier nicht möglich',shareText:'Schau dir „{t}“ an – {k} von {b} ({y}). Entdeckt auf Plotted.',niList:'Nicht interessiert',emptyNi:'Du hast keine Titel ausgeblendet.',niFoot:'Diese Titel tauchen nicht mehr in „Für dich“, Kino, Neuerscheinungen und Genres auf. Tippe einen an, um das rückgängig zu machen.',
 g:{drama:'Drama',thriller:'Thriller',scifi:'Science-Fiction',comedy:'Komödie',crime:'Krimi',fantasy:'Fantasy',docu:'Doku & Sachbuch',romance:'Liebe',history:'Historisch',family:'Familie'}},
 en:{home:'Home',watch:'My List',comm:'Community',mine:'Me',edit:'Edit',done:'Done',cancel:'Cancel',close:'Close',save:'Save',
 searchPh:'Movies, shows, books',searchWl:'Search your list',
@@ -375,7 +378,7 @@ actEmptyT:'Welcome to Plotted.',actEmpty:'Search for a title above or scan the b
 dataSrc:'Data sources',keyPh:'TMDB API key',keyHelp:'Get one for free at',gbPh:'Google Books key (optional)',account:'Account',synced:'Synced',logout:'Sign Out',gbHelp:'Optional: better results for German books. Without a key Plotted. uses Open Library.',attrShort:'Data: TMDB, German National Library, Open Library',
 attr:'Movie and TV data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Book data from the German National Library, Open Library and Google Books.',
 scanPhoto:'Take a photo instead',scanStarting:'Starting camera …',scanNoCam:'Live camera unavailable. Take a photo of the barcode instead.',scanDenied:'No camera access. Allow it in iPhone Settings → Safari → Camera, or take a photo.',
-lookup:'Code {c} detected, looking it up …',scanDvd:'Found: “{x}”. Which title is it?',scanUnknownB:'No book found for ISBN {c}.',scanTitleSearch:'Search by title',scanDvdAsk:'DVD/Blu-ray detected ({c}). There’s no free database for movie barcodes, so type the title:',scanDvdPh:'Movie title',pl_seen:'{n} watched',pl_read:'{n} read',pl_avg:'avg {v}',pl_rev:'{n} reviews',themeDark:'Dark',themeLight:'Light',themeSys:'Match iPhone',a_rate:'Rate',a_fav:'Favorite',a_share:'Share',a_ni:'Not Interested',niOn:'Won’t be recommended anymore',niOff:'Visible again',niBanner:'Marked as not interested. It won’t be recommended to you.',undo:'Undo',copied:'Copied to clipboard',shareFail:'Sharing isn’t available here',shareText:'Check out “{t}” – {k} by {b} ({y}). Found on Plotted.',niList:'Not Interested',emptyNi:'You haven’t hidden any titles.',niFoot:'These titles no longer appear in For You, theaters, new releases and genres. Tap one to undo.',
+lookup:'Code {c} detected, looking it up …',scanDvd:'Found: “{x}”. Which title is it?',scanUnknownB:'No book found for ISBN {c}.',scanTitleSearch:'Search by title',torch:'Flashlight',torchNo:'The flashlight can’t be turned on here. Hold the book closer to a light.',scanDvdAsk:'DVD/Blu-ray detected ({c}). There’s no free database for movie barcodes, so type the title:',scanDvdPh:'Movie title',pl_seen:'{n} watched',pl_read:'{n} read',pl_avg:'avg {v}',pl_rev:'{n} reviews',themeDark:'Dark',themeLight:'Light',themeSys:'Match iPhone',a_rate:'Rate',a_fav:'Favorite',a_share:'Share',a_ni:'Not Interested',niOn:'Won’t be recommended anymore',niOff:'Visible again',niBanner:'Marked as not interested. It won’t be recommended to you.',undo:'Undo',copied:'Copied to clipboard',shareFail:'Sharing isn’t available here',shareText:'Check out “{t}” – {k} by {b} ({y}). Found on Plotted.',niList:'Not Interested',emptyNi:'You haven’t hidden any titles.',niFoot:'These titles no longer appear in For You, theaters, new releases and genres. Tap one to undo.',
 g:{drama:'Drama',thriller:'Thriller',scifi:'Sci-Fi',comedy:'Comedy',crime:'Crime',fantasy:'Fantasy',docu:'Nonfiction & Docs',romance:'Romance',history:'Historical',family:'Family'}}};
 
 const store={get(k,d){try{const v=localStorage.getItem('mh_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mh_'+k,JSON.stringify(v))}catch(e){}window.PA?.dirty(k)}};
@@ -923,14 +926,27 @@ async function startLive(){
     m.textContent=t('scanStarting');$('scanRes').innerHTML='';const Z=await loadZX();
     const hints=new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]],[Z.DecodeHintType.TRY_HARDER,true]]);
     scanner=new Z.BrowserMultiFormatReader(hints,120);
-    box.innerHTML='<video id="camV" playsinline muted autoplay></video><span class="aim"></span>';box.hidden=false;$('camBtn').hidden=true;
+    box.innerHTML=`<video id="camV" playsinline muted autoplay></video><span class="aim"></span><button class="torch" id="torchBtn" hidden aria-label="${t('torch')}" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v4l-2 3v11a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2V9L8 6z"/><path d="M8 6h8M12 13v2"/></svg></button>`;box.hidden=false;$('camBtn').hidden=true;
     let last='',hits=0;
     await scanner.decodeFromConstraints({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}},$('camV'),r=>{
       if(!r)return;const c=r.getText();
       if(c===last)hits++;else{last=c;hits=1}
       if(hits>=2&&validEan(c)){stopScan();navigator.vibrate?.(40);handleCode(c)}});
     store.set('camOk',true);m.textContent=t('scanLive');
+    setupTorch();
   }catch(err){stopScan();store.set('camOk',false);m.textContent=err?.name==='NotAllowedError'?t('scanDenied'):t('scanNoCam')}
+}
+function setupTorch(){
+  const b=$('torchBtn'),v=$('camV');if(!b||!v)return;
+  const track=()=>v.srcObject?.getVideoTracks?.()[0];
+  const tryShow=()=>{const tr=track();if(!tr)return setTimeout(tryShow,200);
+    const caps=tr.getCapabilities?.()||{};b.hidden=false;b.dataset.sup=caps.torch?'1':'?'};
+  tryShow();
+  b.onclick=async()=>{const tr=track();if(!tr)return;const on=b.getAttribute('aria-pressed')!=='true';
+    try{await tr.applyConstraints({advanced:[{torch:on}]});
+      const st=tr.getSettings?.();if(on&&st&&st.torch===false)throw new Error('no');
+      b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on)}
+    catch(_){toast(t('torchNo'));b.hidden=true}};
 }
 const validEan=c=>{if(!/^\d{8}$|^\d{12,13}$/.test(c))return false;const d=c.padStart(13,'0').split('').map(Number);
   const s=d.slice(0,12).reduce((a,v,i)=>a+v*(i%2?3:1),0);return (10-s%10)%10===d[12]};
