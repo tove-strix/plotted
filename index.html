@@ -142,6 +142,18 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .st .b{display:flex;fill:var(--ink3)}
 .st .f{position:absolute;inset:0 auto 0 0;overflow:hidden;fill:var(--orange)}
 .st .f>span{display:flex;width:max-content}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:var(--card)}
+.skp{background:var(--fill)!important;box-shadow:none!important;animation:pulse 1.4s ease-in-out infinite}
+.sk .poster{width:100%}.rank.sk{width:118px}.fy.sk{width:300px;height:150px}
+.skl{display:block;height:12px;border-radius:6px;background:var(--fill);margin:6px 0;animation:pulse 1.4s ease-in-out infinite}.skl.s{width:60%}
+@keyframes pulse{50%{opacity:.45}}
+.keycard{margin:0 16px;background:var(--card);border-radius:var(--r);padding:16px}
+.sheet .keycard{margin:0 0 12px}
+.keycard b{font-size:17px}.keycard p{font-size:15px;color:var(--ink2);margin:6px 0 14px;line-height:1.4}
+.srcl{display:block;color:var(--blue);font-size:15px;text-decoration:none;padding:4px 0 12px}
+.lnk{color:var(--blue);font-weight:600}
+.gf a{color:var(--blue)}
+.fi .mini{width:40px}
 .tdot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:2px}
 .cap{font-size:15px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cap2{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -299,7 +311,7 @@ const T={
 de:{home:'Start',watch:'Meine Liste',comm:'Community',mine:'Ich',edit:'Bearbeiten',done:'Fertig',cancel:'Abbrechen',close:'Schließen',save:'Sichern',
 searchPh:'Filme, Serien, Bücher',searchWl:'In deiner Liste suchen',
 all:'Alle',movie:'Film',series:'Serie',book:'Buch',movies:'Filme',seriesP:'Serien',books:'Bücher',more:'Alle',
-s_activity:'Aktivitäten',s_activity_sub:'Was deine Freunde gerade schauen und lesen',s_topMovies:'Top 10 Filme',s_topSeries:'Top 10 Serien',s_topBooks:'Top 10 Bücher',
+s_activity:'Zuletzt bei dir',s_activity_sub:'Deine letzten Bewertungen und Merker',s_topMovies:'Top 10 Filme',s_topSeries:'Top 10 Serien',s_topBooks:'Top 10 Bücher',
 s_forYou:'Für dich',s_forYou_sub:'Basierend auf deinen Bewertungen',s_friends:'Listen von Freunden',s_genres:'Genres',s_cinema:'Jetzt im Kino',s_releases:'Neuerscheinungen',
 charts_sub:'Diese Woche',demo:'Beispieldaten',
 a_rated:'hat bewertet',a_added:'hat auf die Merkliste gesetzt',a_finished:'hat fertig gelesen',a_watching:'schaut gerade',a_review:'hat eine Rezension geschrieben zu',
@@ -309,8 +321,8 @@ added:'Hinzugefügt',removed:'Entfernt',by_movie:'Regie',by_book:'von',by_series
 desc:'Ein {g} aus {y}, der leise beginnt und lange nachhallt. In der vollständigen App stehen hier Inhaltsangabe, Besetzung, Streaming-Anbieter und die Bewertungen deiner Freunde.',
 settings:'Einstellungen',customize:'Startseite bearbeiten',sections:'Abschnitte',sectionsFoot:'Ziehe am Griff, um die Reihenfolge zu ändern. Ausgeblendete Abschnitte erscheinen nicht auf der Startseite.',
 language:'Sprache',auto:'Automatisch',reset:'Auf Standard zurücksetzen',noRes:'Keine Treffer für „{q}“',results:'Treffer',
-scanT:'Barcode scannen',scanInfo:'Fotografiere den Barcode eines Buchs (ISBN) oder einer DVD/Blu-ray (EAN).',scanBtn:'Kamera öffnen',scanManual:'Oder Code eingeben',scanGo:'Suchen',scanDemo:'Demo-Codes zum Testen',
-scanning:'Code wird erkannt …',scanLive:'Halte den Barcode in den Rahmen …',scanFail:'Kein Barcode erkannt. Versuch es mit mehr Licht und näher dran.',scanFound:'Gefunden:',scanUnknown:'Code {c} erkannt – nicht in den Beispieldaten. In der fertigen App wird hier die Buch-/DVD-Datenbank abgefragt.',
+scanT:'Barcode scannen',scanInfo:'Halte den Barcode eines Buchs (ISBN) oder einer DVD/Blu-ray (EAN) vor die Kamera.',scanBtn:'Scannen starten',scanManual:'Oder Code eingeben',scanGo:'Suchen',scanDemo:'Demo-Codes zum Testen',
+scanning:'Code wird erkannt …',scanLive:'Halte den Barcode in den Rahmen …',scanFail:'Kein Barcode erkannt. Versuch es mit mehr Licht und näher dran.',scanFound:'Gefunden:',scanUnknown:'Zum Code {c} wurde kein Film und keine Serie gefunden.',
 soon:'Dieser Bereich wird in einer eigenen Session gebaut.',g_count:'{n} Titel',dvd:'DVD',
 open:'Offen',hist:'Historie',sort:'Sortieren',filter:'Filter',type:'Art',genre:'Genre',resetF:'Filter zurücksetzen',show:'{n} Titel anzeigen',
 so_recent:'Zuletzt hinzugefügt',so_oldest:'Am längsten auf der Liste',so_title:'Titel A–Z',so_short:'Kürzeste zuerst',so_long:'Längste zuerst',so_score:'Beste Community-Bewertung',
@@ -321,12 +333,19 @@ ageToday:'Heute hinzugefügt',ageYest:'Seit gestern auf der Liste',ageD:'Seit {n
 seen:'Gesehen am {d}',read:'Gelesen am {d}',howSeen:'Wie hat es dir gefallen?',howRead:'Wie hat es dir gefallen?',rateHint:'Über die Sterne wischen oder Regler nutzen',
 review:'Rezension',reviewPh:'Was hat dir gefallen, was nicht? (optional)',movedHist:'In die Historie verschoben',saved:'Gespeichert',backToList:'Zurück auf die Liste',delHist:'Aus der Historie entfernen',
 markSeen:'Als gesehen markieren',markRead:'Als gelesen markieren',remove:'Von der Liste entfernen',yourRating:'Deine Bewertung',
-me_watched:'Gesehen',me_read:'Gelesen',me_avg:'Ø Bewertung',me_reviews:'Rezensionen',myLists:'Meine Listen',myContent:'Meine Inhalte',favs:'Favoriten',allReviews:'Alle Rezensionen',openInList:'In „Meine Liste“ bearbeiten',emptyFav:'Noch keine Favoriten. Tippe in der Detailansicht eines Titels auf das Herz.',emptyRev:'Noch keine Rezensionen. Wenn du einen Titel abhakst, kannst du eine schreiben.',emptyList:'Hier ist noch nichts drauf.',favAdd:'Zu Favoriten hinzugefügt',favRem:'Aus Favoriten entfernt',profileName:'Name',appearance:'Erscheinungsbild',appearanceV:'Wie iPhone',resetData:'Beispieldaten wiederherstellen',resetSure:'Wirklich alles zurücksetzen?',you:'Du',version:'Plotted. · Version 0.4',profileSec:'Profil',dataSec:'Daten',allFavs:'Alle',ratings:'{n} Bewertungen',pl_seen:'{n} gesehen',pl_read:'{n} gelesen',pl_avg:'Ø {v}',pl_rev:'{n} Rezensionen',themeDark:'Dunkel',themeLight:'Hell',themeSys:'Wie iPhone',a_rate:'Bewerten',a_fav:'Favorit',a_share:'Teilen',a_ni:'Kein Interesse',niOn:'Wird dir nicht mehr empfohlen',niOff:'Wieder sichtbar',niBanner:'Als „nicht interessiert“ markiert. Wird dir nicht mehr empfohlen.',undo:'Rückgängig',copied:'In die Zwischenablage kopiert',shareFail:'Teilen ist hier nicht möglich',shareText:'Schau dir „{t}“ an – {k} von {b} ({y}). Entdeckt auf Plotted.',niList:'Nicht interessiert',emptyNi:'Du hast keine Titel ausgeblendet.',niFoot:'Diese Titel tauchen nicht mehr in „Für dich“, Kino, Neuerscheinungen und Genres auf. Tippe einen an, um das rückgängig zu machen.',
+me_watched:'Gesehen',me_read:'Gelesen',me_avg:'Ø Bewertung',me_reviews:'Rezensionen',myLists:'Meine Listen',myContent:'Meine Inhalte',favs:'Favoriten',allReviews:'Alle Rezensionen',openInList:'In „Meine Liste“ bearbeiten',emptyFav:'Noch keine Favoriten. Tippe in der Detailansicht eines Titels auf das Herz.',emptyRev:'Noch keine Rezensionen. Wenn du einen Titel abhakst, kannst du eine schreiben.',emptyList:'Hier ist noch nichts drauf.',favAdd:'Zu Favoriten hinzugefügt',favRem:'Aus Favoriten entfernt',profileName:'Name',appearance:'Erscheinungsbild',appearanceV:'Wie iPhone',resetData:'Beispieldaten wiederherstellen',resetSure:'Wirklich alles zurücksetzen?',you:'Du',version:'Plotted. · Version 0.5',profileSec:'Profil',dataSec:'Daten',allFavs:'Alle',ratings:'{n} Bewertungen',charts_tm:'Diese Woche · TMDB',charts_ol:'Diese Woche · Open Library',s_forYou_sub0:'Bewerte Titel, dann wird das hier persönlich',trending:'Gerade angesagt',newEps:'Neue Folgen',nothing:'Gerade nichts gefunden.',
+keyTitle:'TMDB verbinden',keyText:'Für Filme und Serien braucht Plotted. einen kostenlosen TMDB-Schlüssel. Bücher funktionieren schon.',keyBtn:'Schlüssel eintragen',badKeyTitle:'TMDB-Schlüssel funktioniert nicht',badKeyText:'Prüfe den Schlüssel in den Einstellungen. Du kannst den kurzen API Key oder den langen Read Access Token nehmen.',
+loadErr:'Konnte gerade nicht geladen werden. Bist du online?',retry:'Erneut versuchen',noDesc:'Keine Beschreibung vorhanden.',moreAt:'Mehr bei {s} ↗',searchHint:'Suche nach Filmen, Serien, Büchern, Autor:innen oder ISBN.',
+actEmptyT:'Willkommen bei Plotted.',actEmpty:'Suche oben nach einem Titel oder scanne den Barcode eines Buchs oder einer DVD, um deine Liste zu starten.',a_y_added:'Auf die Watchlist gesetzt',a_y_addedR:'Auf die Leseliste gesetzt',
+dataSrc:'Datenquellen',keyPh:'TMDB API-Schlüssel',keyHelp:'Kostenlos erhältlich unter',attrShort:'Daten: TMDB, Google Books, Open Library',
+attr:'Film- und Seriendaten von TMDB. Diese App nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. Buchdaten von Google Books und Open Library.',
+scanPhoto:'Stattdessen ein Foto aufnehmen',scanStarting:'Kamera startet …',scanNoCam:'Live-Kamera nicht verfügbar. Nimm ein Foto vom Barcode auf.',scanDenied:'Kein Kamerazugriff. Erlaube ihn in den iPhone-Einstellungen unter Safari → Kamera, oder nimm ein Foto auf.',
+lookup:'Code {c} erkannt, suche Titel …',scanDvd:'Gefunden: „{x}“. Welcher Titel ist es?',scanUnknownB:'Zur ISBN {c} wurde kein Buch gefunden.',scanTitleSearch:'Nach Titel suchen',pl_seen:'{n} gesehen',pl_read:'{n} gelesen',pl_avg:'Ø {v}',pl_rev:'{n} Rezensionen',themeDark:'Dunkel',themeLight:'Hell',themeSys:'Wie iPhone',a_rate:'Bewerten',a_fav:'Favorit',a_share:'Teilen',a_ni:'Kein Interesse',niOn:'Wird dir nicht mehr empfohlen',niOff:'Wieder sichtbar',niBanner:'Als „nicht interessiert“ markiert. Wird dir nicht mehr empfohlen.',undo:'Rückgängig',copied:'In die Zwischenablage kopiert',shareFail:'Teilen ist hier nicht möglich',shareText:'Schau dir „{t}“ an – {k} von {b} ({y}). Entdeckt auf Plotted.',niList:'Nicht interessiert',emptyNi:'Du hast keine Titel ausgeblendet.',niFoot:'Diese Titel tauchen nicht mehr in „Für dich“, Kino, Neuerscheinungen und Genres auf. Tippe einen an, um das rückgängig zu machen.',
 g:{drama:'Drama',thriller:'Thriller',scifi:'Science-Fiction',comedy:'Komödie',crime:'Krimi',fantasy:'Fantasy',docu:'Doku & Sachbuch',romance:'Liebe',history:'Historisch',family:'Familie'}},
 en:{home:'Home',watch:'My List',comm:'Community',mine:'Me',edit:'Edit',done:'Done',cancel:'Cancel',close:'Close',save:'Save',
 searchPh:'Movies, shows, books',searchWl:'Search your list',
 all:'All',movie:'Movie',series:'Show',book:'Book',movies:'Movies',seriesP:'Shows',books:'Books',more:'See All',
-s_activity:'Activity',s_activity_sub:'What your friends are watching and reading',s_topMovies:'Top 10 Movies',s_topSeries:'Top 10 Shows',s_topBooks:'Top 10 Books',
+s_activity:'Your recent',s_activity_sub:'Your latest ratings and saves',s_topMovies:'Top 10 Movies',s_topSeries:'Top 10 Shows',s_topBooks:'Top 10 Books',
 s_forYou:'For You',s_forYou_sub:'Based on your ratings',s_friends:'Friends’ Lists',s_genres:'Genres',s_cinema:'Now in Theaters',s_releases:'New Releases',
 charts_sub:'This week',demo:'Sample data',
 a_rated:'rated',a_added:'added to their watchlist',a_finished:'finished reading',a_watching:'is watching',a_review:'wrote a review of',
@@ -336,8 +355,8 @@ added:'Added',removed:'Removed',by_movie:'Directed by',by_book:'by',by_series:'C
 desc:'A {g} from {y} that starts quietly and lingers long after. In the full app this shows the synopsis, cast, where to stream and your friends’ ratings.',
 settings:'Settings',customize:'Edit Home',sections:'Sections',sectionsFoot:'Drag the handle to reorder. Hidden sections won’t appear on Home.',
 language:'Language',auto:'Automatic',reset:'Reset to Default',noRes:'No results for “{q}”',results:'Results',
-scanT:'Scan Barcode',scanInfo:'Take a photo of the barcode on a book (ISBN) or DVD/Blu-ray (EAN).',scanBtn:'Open Camera',scanManual:'Or enter a code',scanGo:'Search',scanDemo:'Demo codes to try',
-scanning:'Reading code …',scanLive:'Hold the barcode inside the frame …',scanFail:'No barcode found. Try more light and get closer.',scanFound:'Found:',scanUnknown:'Code {c} detected – not in the sample data. The finished app will look it up in a book/DVD database.',
+scanT:'Scan Barcode',scanInfo:'Point the camera at the barcode on a book (ISBN) or DVD/Blu-ray (EAN).',scanBtn:'Start Scanning',scanManual:'Or enter a code',scanGo:'Search',scanDemo:'Demo codes to try',
+scanning:'Reading code …',scanLive:'Hold the barcode inside the frame …',scanFail:'No barcode found. Try more light and get closer.',scanFound:'Found:',scanUnknown:'No movie or show found for code {c}.',
 soon:'This area will be built in its own session.',g_count:'{n} titles',dvd:'DVD',
 open:'To Do',hist:'History',sort:'Sort',filter:'Filter',type:'Type',genre:'Genre',resetF:'Reset Filters',show:'Show {n} titles',
 so_recent:'Recently added',so_oldest:'Longest on list',so_title:'Title A–Z',so_short:'Shortest first',so_long:'Longest first',so_score:'Top community rating',
@@ -348,7 +367,14 @@ ageToday:'Added today',ageYest:'Added yesterday',ageD:'On list for {n} days',age
 seen:'Watched {d}',read:'Read {d}',howSeen:'How did you like it?',howRead:'How did you like it?',rateHint:'Swipe across the stars or use the slider',
 review:'Review',reviewPh:'What did you like or dislike? (optional)',movedHist:'Moved to History',saved:'Saved',backToList:'Move Back to List',delHist:'Remove from History',
 markSeen:'Mark as watched',markRead:'Mark as read',remove:'Remove from List',yourRating:'Your rating',
-me_watched:'Watched',me_read:'Read',me_avg:'Avg. rating',me_reviews:'Reviews',myLists:'My Lists',myContent:'My Content',favs:'Favorites',allReviews:'All Reviews',openInList:'Edit in “My List”',emptyFav:'No favorites yet. Tap the heart on a title’s detail page.',emptyRev:'No reviews yet. You can write one when you check off a title.',emptyList:'Nothing here yet.',favAdd:'Added to Favorites',favRem:'Removed from Favorites',profileName:'Name',appearance:'Appearance',appearanceV:'Same as iPhone',resetData:'Restore Sample Data',resetSure:'Really reset everything?',you:'You',version:'Plotted. · Version 0.4',profileSec:'Profile',dataSec:'Data',allFavs:'See All',ratings:'{n} ratings',pl_seen:'{n} watched',pl_read:'{n} read',pl_avg:'avg {v}',pl_rev:'{n} reviews',themeDark:'Dark',themeLight:'Light',themeSys:'Match iPhone',a_rate:'Rate',a_fav:'Favorite',a_share:'Share',a_ni:'Not Interested',niOn:'Won’t be recommended anymore',niOff:'Visible again',niBanner:'Marked as not interested. It won’t be recommended to you.',undo:'Undo',copied:'Copied to clipboard',shareFail:'Sharing isn’t available here',shareText:'Check out “{t}” – {k} by {b} ({y}). Found on Plotted.',niList:'Not Interested',emptyNi:'You haven’t hidden any titles.',niFoot:'These titles no longer appear in For You, theaters, new releases and genres. Tap one to undo.',
+me_watched:'Watched',me_read:'Read',me_avg:'Avg. rating',me_reviews:'Reviews',myLists:'My Lists',myContent:'My Content',favs:'Favorites',allReviews:'All Reviews',openInList:'Edit in “My List”',emptyFav:'No favorites yet. Tap the heart on a title’s detail page.',emptyRev:'No reviews yet. You can write one when you check off a title.',emptyList:'Nothing here yet.',favAdd:'Added to Favorites',favRem:'Removed from Favorites',profileName:'Name',appearance:'Appearance',appearanceV:'Same as iPhone',resetData:'Restore Sample Data',resetSure:'Really reset everything?',you:'You',version:'Plotted. · Version 0.5',profileSec:'Profile',dataSec:'Data',allFavs:'See All',ratings:'{n} ratings',charts_tm:'This week · TMDB',charts_ol:'This week · Open Library',s_forYou_sub0:'Rate a few titles to make this personal',trending:'Trending now',newEps:'New episodes',nothing:'Nothing found right now.',
+keyTitle:'Connect TMDB',keyText:'Plotted. needs a free TMDB key for movies and shows. Books already work.',keyBtn:'Enter key',badKeyTitle:'TMDB key doesn’t work',badKeyText:'Check the key in Settings. Both the short API key and the long read access token work.',
+loadErr:'Couldn’t load right now. Are you online?',retry:'Try again',noDesc:'No description available.',moreAt:'More on {s} ↗',searchHint:'Search movies, shows, books, authors or ISBN.',
+actEmptyT:'Welcome to Plotted.',actEmpty:'Search for a title above or scan the barcode on a book or DVD to start your list.',a_y_added:'Added to Watchlist',a_y_addedR:'Added to Reading List',
+dataSrc:'Data sources',keyPh:'TMDB API key',keyHelp:'Get one for free at',attrShort:'Data: TMDB, Google Books, Open Library',
+attr:'Movie and TV data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Book data from Google Books and Open Library.',
+scanPhoto:'Take a photo instead',scanStarting:'Starting camera …',scanNoCam:'Live camera unavailable. Take a photo of the barcode instead.',scanDenied:'No camera access. Allow it in iPhone Settings → Safari → Camera, or take a photo.',
+lookup:'Code {c} detected, looking it up …',scanDvd:'Found: “{x}”. Which title is it?',scanUnknownB:'No book found for ISBN {c}.',scanTitleSearch:'Search by title',pl_seen:'{n} watched',pl_read:'{n} read',pl_avg:'avg {v}',pl_rev:'{n} reviews',themeDark:'Dark',themeLight:'Light',themeSys:'Match iPhone',a_rate:'Rate',a_fav:'Favorite',a_share:'Share',a_ni:'Not Interested',niOn:'Won’t be recommended anymore',niOff:'Visible again',niBanner:'Marked as not interested. It won’t be recommended to you.',undo:'Undo',copied:'Copied to clipboard',shareFail:'Sharing isn’t available here',shareText:'Check out “{t}” – {k} by {b} ({y}). Found on Plotted.',niList:'Not Interested',emptyNi:'You haven’t hidden any titles.',niFoot:'These titles no longer appear in For You, theaters, new releases and genres. Tap one to undo.',
 g:{drama:'Drama',thriller:'Thriller',scifi:'Sci-Fi',comedy:'Comedy',crime:'Crime',fantasy:'Fantasy',docu:'Nonfiction & Docs',romance:'Romance',history:'Historical',family:'Family'}}};
 
 const store={get(k,d){try{const v=localStorage.getItem('mh_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mh_'+k,JSON.stringify(v))}catch(e){}}};
@@ -364,55 +390,128 @@ let L=langPref==='auto'?sysLang():langPref;
 const t=(k,v={})=>{let s=k.split('.').reduce((o,p)=>o?.[p],T[L])??k;for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---------- Beispieldaten ---------- */
-const hash=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7);
-const mk=(type,rows,pre)=>rows.map((r,i)=>{const h=Math.abs(hash(r[0]));const x={id:pre+i,type,t:r[0],by:r[1],y:r[2],g:r[3],r:r[4],ean:r[5]||null};
-if(type==='movie')x.min=88+h%78;else if(type==='series'){x.sea=1+h%4;x.eps=x.sea*(6+h%5);x.min=x.eps*48}else{x.pages=180+h%440;x.min=Math.round(x.pages*1.6)}return x});
-const MOV=mk('movie',[
-['Die letzte Brücke','Hanna Roth',2026,'drama',4.6,'4061229401172'],['Nordlicht','Oskar Lind',2026,'thriller',4.4],['Signal 9','Mara Ostrow',2026,'scifi',4.5,'4061229401189'],
-['Das Glashaus','Felix Brandt',2025,'drama',4.2],['Kupferherz','Ines Vogt',2026,'fantasy',4.1],['Ebbe','Jakob Sommer',2026,'romance',3.9],
-['Mitternachtszug','Clara Weiß',2025,'crime',4.3],['Sternenfänger','Leon Ahrens',2026,'family',4.0],['Der stille Hafen','Nora Falk',2026,'drama',4.4],['Polarkreis','Emil Krause',2025,'docu',4.2]],'m');
-const SER=mk('series',[
-['Funkstille','Paula Kern',2026,'thriller',4.7],['Die Kartografen','Viktor Hahn',2026,'history',4.5],['Neonblau','Sina Wolf',2026,'scifi',4.4],
-['Grenzland','Anton Beck',2025,'crime',4.6],['Schichtwechsel','Rosa Lang',2026,'comedy',4.2],['Laborjahre','Max Frey',2026,'drama',4.1],
-['Die Erben von Valtra','Lea Stein',2026,'fantasy',4.3],['Sandsturm','Timo Graf',2025,'thriller',4.0],['Zwischen den Zeilen','Eva Licht',2026,'romance',3.9],['Kleine Helden','Ben Wirth',2026,'family',4.1]],'s');
-const BOO=mk('book',[
-['Das Jahr der Kraniche','Marie Albrecht',2026,'drama',4.6,'9783000112231'],['Salz und Asche','Daniel Hoff',2026,'fantasy',4.5,'9783000112248'],['Die Uhrmacherin','Sophie Lorenz',2025,'history',4.7],
-['Leuchtfeuer','Karl Ebner',2026,'thriller',4.2],['Was der Fluss weiß','Lina Berger',2026,'drama',4.4],['Unter Linden','Paul Richter',2025,'romance',4.0],
-['Der Glasgarten','Ida Neumann',2026,'scifi',4.3],['Kleine Zeiten','Ole Kaiser',2026,'docu',4.1],['Morgen in Lissabon','Greta Schulz',2026,'romance',4.2],['Das Archiv','Moritz Haas',2025,'crime',4.5]],'b');
-const CIN=mk('movie',[['Eisvogel','Lotte Simon',2026,'drama',4.3],['Der Funkturm','Henrik Seidel',2026,'thriller',4.1],['Wolkenläufer','Nele Brück',2026,'family',4.4],
-['Fremde Ufer','Arne Voss',2026,'romance',3.8],['Zone Null','Kira Lenz',2026,'scifi',4.2],['Die Akte Morell','Jonas Pohl',2026,'crime',4.0]],'c');
-['2026-12-17','2026-12-17','2026-12-10','2026-12-24','2026-12-24','2026-12-03'].forEach((d,i)=>CIN[i].date=d);
-const REL=[...mk('book',[['Winterkinder','Hanne Ost',2026,'drama',4.1,'9783000112255'],['Code der Wale','Rafael Nunes',2026,'docu',4.3]],'rb'),
-...mk('series',[['Hafenamt','Ella Born',2026,'crime',4.2],['Die Sieben Türme','Luis Hartmann',2026,'fantasy',4.0]],'rs'),
-...mk('movie',[['Kalte Ernte','Tilda Rau',2026,'thriller',3.9,'4061229401196'],['Ferne Freunde','Mika Holm',2026,'comedy',4.0]],'rm')];
-['2026-12-15','2026-12-12','2026-12-18','2026-12-11','2026-12-16','2026-12-09'].forEach((d,i)=>REL[i].date=d);
-const ALL=[...MOV,...SER,...BOO,...CIN,...REL];
-const byId=id=>ALL.find(x=>x.id===id);
+/* ---------- Daten: TMDB (Filme/Serien), Google Books + Open Library (Bücher) ---------- */
+const hash=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7);
+const DAY=864e5,now=()=>Date.now();
+const strip=s=>String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const yr=d=>d?+String(d).slice(0,4)||null:null;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 
-const FR=[{n:'Lena',c:'#ff375f'},{n:'Jonas',c:'#30b0c7'},{n:'Mia',c:'#ff9f0a'},{n:'Tom',c:'#5e5ce6'},{n:'Sara',c:'#34c759'}];
-const ACT=[['Lena','rated','m0',8,5],['Jonas','watching','s0',25],['Mia','finished','b2',52,4],['Tom','added','c1',95],['Sara','review','s3',140,5],['Lena','added','b1',210],['Jonas','rated','m6',300,4]];
-const FLISTS=[['Lena','wl',['m2','s1','c4','m8','s6'],23],['Mia','rl',['b0','b4','b6','b9'],17],['Tom','wl',['s3','m1','c2','s8'],31],['Sara','rl',['b2','rb0','b7'],9]];
-const FORYOU=[['m8','m0'],['b6','s2'],['s1','b2'],['c0','m3'],['b9','s3'],['s6','b1']];
-const GCOL={drama:['#5856d6','#af52de'],thriller:['#1c1c1e','#ff3b30'],scifi:['#0a84ff','#5ac8fa'],comedy:['#ff9f0a','#ffcc00'],crime:['#3a3a3c','#8e8e93'],fantasy:['#30b0c7','#34c759'],docu:['#a2845e','#d4b483'],romance:['#ff2d55','#ff9eb5'],history:['#8b5a2b','#c69c6d'],family:['#34c759','#a6e22e']};
+/* Alte Beispieldaten einmalig entfernen */
+if(store.get('v',1)<2){['wl','hist','fav','ni','items','list','likes'].forEach(k=>{try{localStorage.removeItem('mh_'+k)}catch(_){}});
+  const w=store.get('wv',{});w.genres=[];store.set('wv',w);store.set('v',2)}
+
+/* Titel-Register: jeder geladene Titel wird hier abgelegt; Titel aus Listen bleiben offline erhalten */
+let ITEMS=store.get('items',{});
+const byId=id=>ITEMS[id];
+const reg=x=>{if(!x||!x.id||!x.t)return null;const o=ITEMS[x.id];
+  ITEMS[x.id]=o?{...o,...Object.fromEntries(Object.entries(x).filter(([,v])=>v!=null&&v!==''))}:x;return ITEMS[x.id]};
+const persistItems=()=>{const k=new Set([...wl.map(w=>w.id),...hist.map(h=>h.id),...fav,...ni]);
+  store.set('items',Object.fromEntries(Object.entries(ITEMS).filter(([id])=>k.has(id))))};
+
+/* Netz mit Cache (Speicher + localStorage, damit die Startseite sofort und offline erscheint) */
+const MEM={};
+async function getJSON(url,{headers={},ttl=6*36e5,persist=true}={}){
+  if(MEM[url])return MEM[url];
+  const k='c_'+Math.abs(hash(url)).toString(36),c=persist?store.get(k,null):null;
+  if(c&&c.u===url&&now()-c.t<ttl)return c.d;
+  const p=fetch(url,{headers}).then(r=>{if(!r.ok)throw new Error('http'+r.status);return r.json()})
+    .then(d=>{if(persist){store.set(k,{u:url,t:now(),d});const ix=store.get('cidx',[]).filter(x=>x!==k);ix.push(k);
+      while(ix.length>60){try{localStorage.removeItem('mh_'+ix.shift())}catch(_){}}store.set('cidx',ix)}return d})
+    .catch(e=>{delete MEM[url];if(c)return c.d;throw e});
+  MEM[url]=p;return p;
+}
+
+/* TMDB */
+let tmdbKey=store.get('tmdb','');
+const IMG=(p,s='w342')=>p?`https://image.tmdb.org/t/p/${s}${p}`:null;
+async function tm(path,params={},opt={}){
+  if(!tmdbKey)throw new Error('nokey');
+  const u=new URL('https://api.themoviedb.org/3'+path),bearer=tmdbKey.length>40;
+  if(!bearer)u.searchParams.set('api_key',tmdbKey);
+  u.searchParams.set('language',L==='de'?'de-DE':'en-US');
+  for(const k in params)if(params[k]!=null)u.searchParams.set(k,params[k]);
+  try{return await getJSON(u.href,{...opt,headers:bearer?{Authorization:'Bearer '+tmdbKey}:{}})}
+  catch(e){if(/http40[13]/.test(e.message))throw new Error('badkey');throw e}
+}
+const GEN={movie:{},tv:{}};let GENP=null;
+const gen=()=>GENP||(GENP=Promise.all([tm('/genre/movie/list',{},{ttl:7*DAY}),tm('/genre/tv/list',{},{ttl:7*DAY})])
+  .then(([a,b])=>{a.genres.forEach(g=>GEN.movie[g.id]=g.name);b.genres.forEach(g=>GEN.tv[g.id]=g.name)}).catch(e=>{GENP=null;throw e}));
+const tmL=async(...a)=>{await gen().catch(e=>{if(e.message==='nokey'||e.message==='badkey')throw e});return tm(...a)};
+const fromTm=(r,kind)=>{if(!r)return null;const tv=kind?kind==='tv':r.media_type==='tv';
+  return reg({id:`tm:${tv?'t':'m'}:${r.id}`,src:'tm',tid:r.id,type:tv?'series':'movie',t:r.title||r.name,
+    y:yr(r.release_date||r.first_air_date),date:r.release_date||r.first_air_date||null,
+    gl:(r.genre_ids||[]).map(i=>(tv?GEN.tv:GEN.movie)[i]).filter(Boolean)[0]||(r.genres||[])[0]?.name||null,
+    r:r.vote_count>20&&r.vote_average?Math.round(r.vote_average*5)/10:null,img:IMG(r.poster_path),desc:r.overview||null})};
+
+/* Bücher */
+const GB='https://www.googleapis.com/books/v1/volumes';
+const olCover=isbn=>`https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`;
+const fromGb=v=>{const i=v?.volumeInfo;if(!i)return null;
+  const isbn=(i.industryIdentifiers||[]).find(x=>x.type==='ISBN_13')?.identifier||null;
+  let img=i.imageLinks?.thumbnail||i.imageLinks?.smallThumbnail||null;
+  if(img)img=img.replace('http:','https:').replace('&edge=curl','');else if(isbn)img=olCover(isbn);
+  return reg({id:'gb:'+v.id,src:'gb',type:'book',t:i.title,by:(i.authors||[]).slice(0,2).join(', ')||null,y:yr(i.publishedDate),date:i.publishedDate||null,
+    pages:i.pageCount||null,gl:(i.categories||[])[0]?.split('/')[0].trim()||null,r:i.ratingsCount>2?i.averageRating:null,img,desc:i.description?strip(i.description):null,isbn})};
+const fromOl=w=>{if(!w?.key)return null;
+  return reg({id:'ol:'+w.key.split('/').pop(),src:'ol',type:'book',t:w.title,by:(w.author_name||[]).slice(0,2).join(', ')||null,y:w.first_publish_year||null,
+    pages:w.number_of_pages_median||null,gl:(w.subject||[])[0]||null,subj:(w.subject||[]).slice(0,3),
+    r:w.ratings_count>2&&w.ratings_average?Math.round(w.ratings_average*10)/10:null,
+    img:w.cover_i?`https://covers.openlibrary.org/b/id/${w.cover_i}-M.jpg`:null,isbn:(w.isbn||[]).find(i=>i.length===13)||null})};
+const fromOlSubj=w=>fromOl({key:w.key,title:w.title,author_name:(w.authors||[]).map(a=>a.name),cover_i:w.cover_id,first_publish_year:w.first_publish_year,subject:w.subject});
+const OLF='key,title,author_name,first_publish_year,cover_i,number_of_pages_median,subject,ratings_average,ratings_count,isbn';
+async function searchBooks(q,n=15){
+  try{const d=await getJSON(`${GB}?q=${encodeURIComponent(q)}&maxResults=${n}&printType=books`,{persist:false});
+    const r=(d.items||[]).map(fromGb).filter(Boolean);if(r.length)return r}catch(_){}
+  const d=await getJSON(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=${n}&fields=${OLF}`,{persist:false});
+  return (d.docs||[]).map(fromOl).filter(Boolean);
+}
+async function bookByIsbn(isbn){
+  try{const d=await getJSON(`${GB}?q=isbn:${isbn}`,{persist:false});const x=fromGb((d.items||[])[0]);if(x)return x}catch(_){}
+  const d=await getJSON(`https://openlibrary.org/search.json?isbn=${isbn}&fields=${OLF}`,{persist:false});
+  const x=fromOl((d.docs||[])[0]);if(x&&!x.img)x.img=olCover(isbn);return x;
+}
+
+/* Details nachladen (Laufzeit, Staffeln, Regie, Beschreibung, Empfehlungen) */
+async function enrich(x){
+  if(!x||x.full)return x;
+  try{
+    if(x.src==='tm'){const tv=x.type==='series';await gen().catch(()=>{});
+      const d=await tm(`/${tv?'tv':'movie'}/${x.tid}`,{append_to_response:'credits,recommendations'},{ttl:3*DAY});
+      fromTm(d,tv?'tv':'movie');
+      const by=tv?(d.created_by||[]).map(c=>c.name).slice(0,2).join(', '):(d.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>c.name).slice(0,2).join(', ');
+      return reg({id:x.id,t:x.t,full:1,by,gl:(d.genres||[]).map(g=>g.name).slice(0,2).join(', '),min:tv?((d.number_of_episodes||0)*((d.episode_run_time||[])[0]||45)||null):(d.runtime||null),sea:d.number_of_seasons||null,eps:d.number_of_episodes||null,
+        recs:(d.recommendations?.results||[]).slice(0,10).map(r=>fromTm(r,tv?'tv':'movie')?.id).filter(Boolean),url:`https://www.themoviedb.org/${tv?'tv':'movie'}/${x.tid}`});
+    }
+    if(x.src==='gb'){const v=await getJSON(`${GB}/${x.id.slice(3)}`,{ttl:7*DAY});const b=fromGb(v);
+      return reg({id:x.id,t:x.t,full:1,url:v.volumeInfo?.canonicalVolumeLink||v.volumeInfo?.infoLink,img:b?.img&&!b.img.includes('openlibrary')?b.img:x.img})}
+    if(x.src==='ol'){const w=await getJSON(`https://openlibrary.org/works/${x.id.slice(3)}.json`,{ttl:7*DAY});
+      const d=typeof w.description==='string'?w.description:w.description?.value;
+      return reg({id:x.id,t:x.t,full:1,desc:d?d.split(/\n\s*\n|----------/)[0].replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').trim():null,subj:(w.subjects||[]).slice(0,3),url:`https://openlibrary.org/works/${x.id.slice(3)}`})}
+  }catch(_){}
+  return x;
+}
+
+/* DVD/Blu-ray: EAN → Produkttitel (UPC-Datenbank) → TMDB-Suche */
+async function dvdByEan(ean){
+  const d=await getJSON(`https://api.upcitemdb.com/prod/trial/lookup?upc=${ean}`,{persist:false});
+  const raw=(d.items||[])[0]?.title;if(!raw)return null;
+  const q=raw.replace(/\[[^\]]*\]|\([^)]*\)/g,' ').replace(/\b(dvd|blu-?ray|4k|uhd|ultra hd|steelbook|special edition|edition|digital|import|region \w+|disc|neu|ovp)\b/gi,' ').replace(/[-–:|,]+\s*$/,'').replace(/\s+/g,' ').trim();
+  const r=await tmL('/search/multi',{query:q},{persist:false});
+  return {raw,q,items:(r.results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv').slice(0,6).map(x=>fromTm(x)).filter(Boolean)};
+}
+
+const GCOL={drama:'#af52de',thriller:'#ff453a',scifi:'#5ac8fa',comedy:'#ffcc00',crime:'#8e8e93',fantasy:'#34c759',docu:'#d4b483',romance:'#ff9eb5',history:'#c69c6d',family:'#a6e22e'};
+/* Genre-Kachel → TMDB-Film-Genre, TMDB-Serien-Genre, Open-Library-Thema */
+const GMAP={drama:[18,18,'drama'],thriller:[53,9648,'thriller'],scifi:[878,10765,'science_fiction'],comedy:[35,35,'humor'],crime:[80,80,'crime'],
+  fantasy:[14,10765,'fantasy'],docu:[99,99,'biography'],romance:[10749,null,'romance'],history:[36,10768,'history'],family:[10751,10751,'juvenile_fiction']};
 
 /* ---------- Meine Liste: Speicher ---------- */
-const DAY=864e5,now=()=>Date.now();
-let wl=store.get('wl',null),hist=store.get('hist',null);
-if(!wl){
-  const old=store.get('list',[]);
-  wl=[['m2',2],['b0',5],['s1',9],['c4',12],['b4',19],['s6',27],['m8',41],['b6',64],['s4',95],['b3',130]].map(([id,d])=>({id,added:now()-d*DAY}));
-  old.forEach(id=>{if(!wl.some(w=>w.id===id))wl.unshift({id,added:now()})});
-  hist=[{id:'m0',added:now()-40*DAY,done:now()-3*DAY,rating:4.5,review:'Ruhig erzählt, aber das Ende hat mich komplett erwischt.'},
-        {id:'b2',added:now()-80*DAY,done:now()-11*DAY,rating:4.8,review:'Wunderschön geschrieben. Mein Buch des Jahres.'},
-        {id:'s4',added:now()-60*DAY,done:now()-25*DAY,rating:3.6,review:''}].filter(h=>!wl.some(w=>w.id===h.id));
-  store.set('wl',wl);store.set('hist',hist);
-}
-hist=hist||[];
-const saveWl=()=>{store.set('wl',wl);store.set('hist',hist)};
-let fav=store.get('fav',['m0','b2','s3','b0','m6']);
+let wl=store.get('wl',[]),hist=store.get('hist',[]);
+const saveWl=()=>{store.set('wl',wl);store.set('hist',hist);persistItems()};
+let fav=store.get('fav',[]);
 const isFav=id=>fav.includes(id);
-const toggleFav=id=>{fav=isFav(id)?fav.filter(f=>f!==id):[id,...fav];store.set('fav',fav);toast(t(isFav(id)?'favAdd':'favRem'))};
+const toggleFav=id=>{fav=isFav(id)?fav.filter(f=>f!==id):[id,...fav];store.set('fav',fav);persistItems();toast(t(isFav(id)?'favAdd':'favRem'))};
 let myName=store.get('name','');
 const inWl=id=>wl.some(w=>w.id===id);
 const inHist=id=>hist.find(h=>h.id===id);
@@ -422,7 +521,7 @@ const saveWv=()=>store.set('wv',wv);
 /* ---------- Formatierung ---------- */
 const loc=()=>L==='de'?'de-DE':'en-US';
 const fmtDate=d=>new Date(typeof d==='string'?d+'T12:00:00':d).toLocaleDateString(loc(),{day:'numeric',month:'short'});
-const fmtLen=x=>x.type==='movie'?(x.min>=60?t('mins',{h:Math.floor(x.min/60),m:x.min%60}):t('minsOnly',{m:x.min})):x.type==='series'?t('seasons',{s:x.sea,S:t(x.sea===1?'season1':'seasonN'),e:x.eps}):t('pages',{p:x.pages});
+const fmtLen=x=>x.type==='movie'?(x.min?(x.min>=60?t('mins',{h:Math.floor(x.min/60),m:x.min%60}):t('minsOnly',{m:x.min})):''):x.type==='series'?(x.sea?t('seasons',{s:x.sea,S:t(x.sea===1?'season1':'seasonN'),e:x.eps||'?'}):''):(x.pages?t('pages',{p:x.pages}):'');
 const ageTxt=ts=>{const d=Math.floor((now()-ts)/DAY);if(d<1)return t('ageToday');if(d<2)return t('ageYest');if(d<14)return t('ageD',{n:d});if(d<60){const w=Math.floor(d/7);return w===1?t('ageW1'):t('ageW',{n:w})}const m=Math.floor(d/30);return m===1?t('ageM1'):t('ageM',{n:m})};
 const STAR='<path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.1L12 16.85l-5.5 2.9 1.05-6.1L3.1 9.3l6.15-.9z"/>';
 const st5='<svg viewBox="0 0 24 24">'+STAR+'</svg>';
@@ -432,36 +531,90 @@ const CHEV='<svg class="chev" width="9" height="15" viewBox="0 0 9 15" fill="non
 const starBar=(v,size)=>`<span class="st" style="--s:${size||15}px" role="img" aria-label="${fmtR(v)} / 5"><span class="b">${st5.repeat(5)}</span><span class="f" style="width:${(v/5)*100}%"><span>${st5.repeat(5)}</span></span></span>`;
 const fmtR=v=>v.toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1});
 
-/* ---------- Poster (generiert, keine echten Cover) ---------- */
+/* ---------- Cover: echtes Bild, darunter ein generiertes Ersatz-Cover falls keins da ist ---------- */
 const hueOf=x=>Math.abs(hash(x.t))%360;
-const poster=(x,showTitle=true)=>`<div class="poster p-${x.type}" style="--h:${hueOf(x)}">${showTitle?`<span class="pk"><i></i>${esc(t(x.type))}</span><span class="pt">${esc(x.t)}</span>${x.type==='book'?`<span class="pa">${esc(x.by)}</span>`:''}`:''}</div>`;
+const gn=x=>(x.gl||'').split(',')[0].trim();
+const meta=(...p)=>p.filter(Boolean).join(' · ');
+const poster=(x,showTitle=true)=>`<div class="poster p-${x.type}" style="--h:${hueOf(x)}"><span class="pk"><i></i>${esc(t(x.type))}</span><span class="pt">${esc(x.t)}</span>${x.type==='book'&&x.by?`<span class="pa">${esc(x.by)}</span>`:''}${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()" onload="if(this.naturalWidth<2)this.remove()">`:''}</div>`;
 
 /* ---------- Startseite: Abschnitte ---------- */
-const DEF=['activity','topMovies','topSeries','topBooks','forYou','friends','genres','cinema','releases'];
+const DEF=['activity','topMovies','topSeries','topBooks','forYou','genres','cinema','releases'];
 let order=store.get('order',DEF).filter(s=>DEF.includes(s));DEF.forEach(s=>{if(!order.includes(s))order.push(s)});
 let hidden=new Set(store.get('hidden',[]));
-let likes=new Set(store.get('likes',[]));
 
 const head=(k,sub,more)=>`<div class="sh"><div><h2>${t('s_'+k)}</h2>${sub?`<div class="sub">${sub}</div>`:''}</div>${more?`<button class="more" data-more="${k}">${t('more')}</button>`:''}</div>`;
-const tileHTML=(x,line)=>`<button class="tile" data-open="${x.id}">${poster(x)}<div class="cap">${esc(x.t)}</div><div class="cap2">${line}</div></button>`;
-const av=n=>{const f=FR.find(f=>f.n===n);return `<span class="av" style="background:${f.c}">${n[0]}</span>`};
+const tileHTML=(x,line)=>`<button class="tile" data-open="${x.id}">${poster(x)}<div class="cap">${esc(x.t)}</div><div class="cap2">${line||'&nbsp;'}</div></button>`;
 const stars=n=>starBar(n,13);
 const rankRail=arr=>`<div class="rail">${arr.map((x,i)=>`<button class="rank" data-open="${x.id}" aria-label="${i+1}. ${esc(x.t)}"><span class="n">${i+1}</span><span class="pw">${poster(x)}</span></button>`).join('')}</div>`;
+const skelRail=(n=6,cls='tile')=>`<div class="rail" aria-busy="true">${Array.from({length:n},()=>`<div class="${cls} sk"><div class="poster skp"></div></div>`).join('')}</div>`;
+const stateCard=v=>v==='nokey'?`<div class="keycard"><b>${t('keyTitle')}</b><p>${t('keyText')}</p><button class="btnp" data-act="key">${t('keyBtn')}</button></div>`
+  :v==='badkey'?`<div class="keycard"><b>${t('badKeyTitle')}</b><p>${t('badKeyText')}</p><button class="btnp" data-act="key">${t('keyBtn')}</button></div>`
+  :`<div class="keycard"><p>${t('loadErr')}</p><button class="btns" data-act="retry">${t('retry')}</button></div>`;
+const isState=v=>typeof v==='string';
 
+const D={};
+function secBody(k,v,fn,skel){if(v===undefined)return skel;if(isState(v))return stateCard(v);if(!v.length)return `<div class="empty" style="padding:20px 16px">${t('nothing')}</div>`;return fn(v)}
 const SEC={
-activity:()=>head('activity',t('s_activity_sub'))+`<div class="card feed">${ACT.map((a,i)=>{const x=byId(a[2]);const m=a[3];
-const ago=m<60?`${m} ${t('ago_m')}`:`${Math.round(m/60)} ${t('ago_h')}`;
-return `<div class="fi">${av(a[0])}<button class="tx" data-open="${x.id}" style="text-align:left"><b>${a[0]}</b> ${t('a_'+a[1])} <b>${esc(x.t)}</b>${a[4]?'<br>'+stars(a[4]):''}<div class="tm">${ago}</div></button><button class="like${likes.has(i)?' on':''}" data-like="${i}" aria-label="Like"><svg width="18" height="18" viewBox="0 0 24 24" fill="${likes.has(i)?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>${likes.has(i)?1:''}</button></div>`}).join('')}</div>`,
-topMovies:()=>head('topMovies',t('charts_sub'),1)+rankRail(MOV),
-topSeries:()=>head('topSeries',t('charts_sub'),1)+rankRail(SER),
-topBooks:()=>head('topBooks',t('charts_sub'),1)+rankRail(BOO),
-forYou:()=>head('forYou',t('s_forYou_sub'))+`<div class="rail">${FORYOU.filter(([id])=>!isNI(id)).map(([id,src])=>{const x=byId(id),s=byId(src);
-return `<button class="card fy" data-open="${x.id}"><div class="pw">${poster(x,false)}</div><div><h3>${esc(x.t)}</h3><div class="cap2">${t(x.type)} · ${t('g.'+x.g)} · ${x.y}</div><div class="why">${esc(t('because',{x:s.t}))}</div><p>${star1}${x.r.toFixed(1)}</p></div></button>`}).join('')}</div>`,
-friends:()=>head('friends')+`<div class="rail">${FLISTS.map(([n,k,ids,c])=>`<button class="card fl" data-flist="${n}"><div class="top">${av(n)}<div><b>${n}</b><div class="cap2">${t(k)} · ${c} ${t('items')}</div></div></div><div class="stack">${ids.slice(0,4).map(id=>poster(byId(id),false)).join('')}</div></button>`).join('')}</div>`,
-genres:()=>head('genres')+`<div class="gen">${Object.keys(GCOL).map(g=>`<button data-genre="${g}" style="background:linear-gradient(135deg,color-mix(in srgb,${GCOL[g][1]} 22%,transparent),transparent 75%),var(--card)"><i style="background:${GCOL[g][1]}"></i><span>${t('g.'+g)}</span></button>`).join('')}</div>`,
-cinema:()=>head('cinema',null,1)+`<div class="rail">${CIN.filter(x=>!isNI(x.id)).map(x=>tileHTML(x,`${new Date(x.date)>new Date()?t('from'):t('since')} ${fmtDate(x.date)}`)).join('')}</div>`,
-releases:()=>head('releases',null,1)+`<div class="rail">${REL.filter(x=>!isNI(x.id)).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>tileHTML(x,`${t(x.type)} · ${fmtDate(x.date)}`)).join('')}</div>`
+activity:()=>{const ev=[...hist.map(h=>({id:h.id,ts:h.done,r:h.rating})),...wl.map(w=>({id:w.id,ts:w.added}))].filter(e=>byId(e.id)).sort((a,b)=>b.ts-a.ts).slice(0,5);
+  return head('activity',t('s_activity_sub'))+(ev.length?`<div class="card feed">${ev.map(e=>{const x=byId(e.id);
+    return `<button class="fi" data-open="${x.id}" style="width:100%;text-align:left"><span class="mini">${poster(x,false)}</span><span class="tx"><b>${esc(x.t)}</b><br>${e.r!=null?`${stars(e.r)} <span class="cap2">${fmtR(e.r)}</span>`:`<span class="cap2">${t(x.type==='book'?'a_y_addedR':'a_y_added')}</span>`}<div class="tm">${ageShort(e.ts)}</div></span></button>`}).join('')}</div>`
+    :`<div class="keycard"><b>${t('actEmptyT')}</b><p>${t('actEmpty')}</p><button class="btns" data-act="scan">${t('scanT')}</button></div>`)},
+topMovies:()=>head('topMovies',t('charts_tm'),Array.isArray(D.topMovies))+secBody('topMovies',D.topMovies,rankRail,skelRail(5,'rank')),
+topSeries:()=>head('topSeries',t('charts_tm'),Array.isArray(D.topSeries))+secBody('topSeries',D.topSeries,rankRail,skelRail(5,'rank')),
+topBooks:()=>head('topBooks',t('charts_ol'),Array.isArray(D.topBooks))+secBody('topBooks',D.topBooks,rankRail,skelRail(5,'rank')),
+forYou:()=>head('forYou',D.forYou?.some?.(f=>f.src)?t('s_forYou_sub'):t('s_forYou_sub0'))+secBody('forYou',D.forYou,v=>`<div class="rail">${v.filter(f=>!isNI(f.x.id)).map(({x,src})=>
+  `<button class="card fy" data-open="${x.id}"><div class="pw">${poster(x,false)}</div><div><h3>${esc(x.t)}</h3><div class="cap2">${meta(t(x.type),gn(x),x.y)}</div><div class="why">${esc(src?t('because',{x:src.t}):t('trending'))}</div>${x.r?`<p>${star1}${fmtR(x.r)}</p>`:''}</div></button>`).join('')}</div>`,skelRail(3,'fy card')),
+genres:()=>head('genres')+`<div class="gen">${Object.keys(GCOL).map(g=>`<button data-genre="${g}" style="background:linear-gradient(135deg,color-mix(in srgb,${GCOL[g]} 22%,transparent),transparent 75%),var(--card)"><i style="background:${GCOL[g]}"></i><span>${t('g.'+g)}</span></button>`).join('')}</div>`,
+cinema:()=>head('cinema',null,Array.isArray(D.cinema))+secBody('cinema',D.cinema,v=>`<div class="rail">${v.filter(x=>!isNI(x.id)).map(x=>tileHTML(x,x.date?`${new Date(x.date)>new Date()?t('from'):t('since')} ${fmtDate(x.date)}`:'')).join('')}</div>`,skelRail()),
+releases:()=>head('releases',null,Array.isArray(D.releases))+secBody('releases',D.releases,v=>`<div class="rail">${v.filter(x=>!isNI(x.id)).map(x=>tileHTML(x,x.type==='series'?meta(t('series'),t('newEps')):meta(t(x.type),x.date&&x.date.length>7?fmtDate(x.date):x.y))).join('')}</div>`,skelRail())
 };
+const ageShort=ts=>{const m=Math.floor((now()-ts)/6e4);if(m<60)return `${Math.max(1,m)} ${t('ago_m')}`;const h=Math.floor(m/60);if(h<24)return `${h} ${t('ago_h')}`;return fmtDate(ts)};
+
+const errOf=e=>['nokey','badkey'].includes(e?.message)?e.message:'err';
+async function loadSec(k,fn){try{D[k]=await fn()}catch(e){D[k]=errOf(e)}const el=$('sec-'+k);if(el&&tab==='home')el.innerHTML=SEC[k]()}
+const LOAD={
+  topMovies:()=>tmL('/trending/movie/week').then(d=>d.results.slice(0,10).map(r=>fromTm(r,'movie')).filter(Boolean)),
+  topSeries:()=>tmL('/trending/tv/week').then(d=>d.results.slice(0,10).map(r=>fromTm(r,'tv')).filter(Boolean)),
+  topBooks:()=>getJSON('https://openlibrary.org/trending/weekly.json?limit=12').then(d=>(d.works||[]).map(fromOl).filter(x=>x&&x.img).slice(0,10)),
+  cinema:()=>tmL('/movie/now_playing',{region:'DE'}).then(d=>d.results.map(r=>fromTm(r,'movie')).filter(Boolean)),
+  releases:async()=>{
+    const [mv,tv,bk]=await Promise.allSettled([
+      tmL('/discover/movie',{region:'DE','release_date.gte':ymd(new Date(now()-60*DAY)),'release_date.lte':ymd(new Date()),with_release_type:'4|5',sort_by:'popularity.desc'}),
+      tmL('/tv/on_the_air'),
+      getJSON(`${GB}?q=subject:fiction&orderBy=newest&langRestrict=${L}&maxResults=20&printType=books`)]);
+    const a=(mv.value?.results||[]).map(r=>fromTm(r,'movie')),b=(tv.value?.results||[]).map(r=>fromTm(r,'tv')),c=(bk.value?.items||[]).map(fromGb).filter(x=>x&&x.img&&!x.img.includes('openlibrary'));
+    const out=[];for(let i=0;i<6;i++)[a[i],b[i],c[i]].forEach(x=>x&&out.push(x));
+    if(!out.length)throw mv.reason||new Error('err');return out},
+  forYou:async()=>{
+    const seeds=[...hist.filter(h=>h.rating>=3.8).sort((a,b)=>b.done-a.done).map(h=>h.id),...fav].filter((v,i,a)=>a.indexOf(v)===i).map(byId).filter(Boolean).slice(0,4);
+    const seen=new Set([...wl.map(w=>w.id),...hist.map(h=>h.id),...ni]),out=[];
+    for(const s of seeds){let recs=[];
+      if(s.src==='tm'){const e=await enrich(s);recs=(e.recs||[]).map(byId)}
+      else{const subj=((s.subj||[])[0]||gn(s)).toLowerCase().replace(/[^a-z0-9äöüß ]/g,'').trim().replace(/\s+/g,'_');
+        if(subj){const d=await getJSON(`https://openlibrary.org/subjects/${encodeURIComponent(subj)}.json?limit=10`).catch(()=>null);recs=(d?.works||[]).map(fromOlSubj)}}
+      recs.filter(r=>r&&r.img&&!seen.has(r.id)).slice(0,3).forEach(r=>{seen.add(r.id);out.push({x:r,src:s})})}
+    if(out.length<4){const [m,b]=await Promise.allSettled([tmL('/trending/all/week'),getJSON('https://openlibrary.org/trending/daily.json?limit=8')]);
+      (m.value?.results||[]).filter(r=>r.media_type==='movie'||r.media_type==='tv').map(r=>fromTm(r)).filter(x=>x&&!seen.has(x.id)).slice(0,6).forEach(x=>out.push({x}));
+      (b.value?.works||[]).map(fromOl).filter(x=>x&&x.img&&!seen.has(x.id)).slice(0,4).forEach(x=>out.push({x}));
+      if(!out.length)throw m.reason||new Error('err')}
+    return out}
+};
+function loadHome(force){for(const k in LOAD)if(force||D[k]===undefined||isState(D[k]))loadSec(k,LOAD[k])}
+function resetData(){for(const k in D)delete D[k];for(const k in MEM)delete MEM[k];GENP=null}
+
+async function openGenre(k){
+  const title=t('g.'+k);sheet(title,skelList());
+  const [mid,tid,sub]=GMAP[k];
+  const [a,b,c]=await Promise.allSettled([tmL('/discover/movie',{with_genres:mid,sort_by:'popularity.desc','vote_count.gte':300}),
+    tid?tmL('/discover/tv',{with_genres:tid,sort_by:'popularity.desc','vote_count.gte':150}):Promise.resolve({results:[]}),
+    getJSON(`https://openlibrary.org/subjects/${sub}.json?limit=15`)]);
+  if($('shT').textContent!==title)return;
+  const grp=[[t('movies'),(a.value?.results||[]).slice(0,10).map(r=>fromTm(r,'movie'))],[t('seriesP'),(b.value?.results||[]).slice(0,10).map(r=>fromTm(r,'tv'))],
+    [t('books'),(c.value?.works||[]).map(fromOlSubj).filter(x=>x&&x.img).slice(0,10)]].map(([h,l])=>[h,l.filter(x=>x&&!isNI(x.id))]).filter(([,l])=>l.length);
+  $('shB').innerHTML=(a.status==='rejected'&&['nokey','badkey'].includes(a.reason?.message)?stateCard(a.reason.message):'')+
+    (grp.length?grp.map(([h,l])=>`<div class="gl" style="padding-left:0">${h}</div>${listRows(l)}`).join(''):`<div class="empty">${t('loadErr')}</div>`);
+}
+const skelList=(n=6)=>`<div class="grp">${Array.from({length:n},()=>`<div class="li sk"><span class="mini"><span class="poster skp"></span></span><span class="lt"><span class="skl"></span><span class="skl s"></span></span></div>`).join('')}</div>`;
 
 /* ---------- Tabs ---------- */
 const TABS=[['home','<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'],
@@ -482,18 +635,19 @@ function render(){
   if(document.body.classList.contains('searching'))return doSearch();
   if(tab==='mine')return renderMine();
   $('main').innerHTML=`<div class="ttl"><h1 class="brand" aria-label="Plotted.">Plotted<span>.</span></h1></div>`+order.filter(s=>!hidden.has(s)).map(s=>`<section class="sec" id="sec-${s}">${SEC[s]()}</section>`).join('')
-  +`<div class="endbtn"><button data-act="edit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>${t('customize')}</button></div><div class="demo">${t('demo')}</div>`;
+  +`<div class="endbtn"><button data-act="edit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>${t('customize')}</button></div><div class="demo">${t('attrShort')}</div>`;
+  loadHome();
 }
 
 /* ---------- Meine Liste ---------- */
 function wlItems(){
   const q=$('q').value.trim().toLowerCase(),h=wv.view==='hist';
   let rows=(h?hist:wl).map(e=>({...e,x:byId(e.id)})).filter(e=>e.x);
-  rows=rows.filter(({x,review})=>(wv.type==='all'||x.type===wv.type)&&(!wv.genres.length||wv.genres.includes(x.g))
-    &&(!q||[x.t,x.by,t('g.'+x.g),review||''].some(s=>s.toLowerCase().includes(q))));
+  rows=rows.filter(({x,review})=>(wv.type==='all'||x.type===wv.type)&&(!wv.genres.length||wv.genres.includes(gn(x)))
+    &&(!q||[x.t,x.by||'',x.gl||'',review||''].some(s=>s.toLowerCase().includes(q))));
   const s=h?wv.sortH:wv.sort,key=e=>h?e.done:e.added;
   const cmp={recent:(a,b)=>key(b)-key(a),oldest:(a,b)=>key(a)-key(b),title:(a,b)=>a.x.t.localeCompare(b.x.t,loc()),
-    short:(a,b)=>a.x.min-b.x.min,long:(a,b)=>b.x.min-a.x.min,score:(a,b)=>h?b.rating-a.rating:b.x.r-a.x.r}[s]||((a,b)=>0);
+    short:(a,b)=>(a.x.min||1e9)-(b.x.min||1e9),long:(a,b)=>(b.x.min||0)-(a.x.min||0),score:(a,b)=>h?b.rating-a.rating:(b.x.r||0)-(a.x.r||0)}[s]||((a,b)=>0);
   return rows.sort(cmp);
 }
 function renderWatch(){
@@ -503,7 +657,7 @@ function renderWatch(){
   const list=!total?`<div class="empty">${t(h?'emptyHist':'emptyWl')}</div>`:!rows.length?`<div class="empty">${t('emptyF')}</div>`:
   `<div class="cnt">${t(h?'nHist':'nWl',{n:rows.length})}</div><div class="wl">${rows.map(({x,added,done,rating,review})=>`<div class="wr" data-row="${x.id}">
     <button class="wmain" data-${h?'hedit':'open'}="${x.id}"><span class="cov">${poster(x,false)}</span><span><span class="wt">${esc(x.t)}</span>
-    <div class="wm"><span class="tdot" style="background:var(--c-${x.type})"></span>${t(x.type)} · ${t('g.'+x.g)}<br>${fmtLen(x)}</div>
+    <div class="wm"><span class="tdot" style="background:var(--c-${x.type})"></span>${esc(meta(t(x.type),gn(x)))}${fmtLen(x)?'<br>'+fmtLen(x):''}</div>
     ${h?`<div class="age">${starBar(rating,14)} <b style="color:var(--ink);font-weight:600">${fmtR(rating)}</b> · ${t(x.type==='book'?'read':'seen',{d:fmtDate(done)})}</div>${review?`<div class="rv">„${esc(review)}“</div>`:''}`
        :`<div class="age"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${ageTxt(added)}</div>`}</span></button>
     <button class="chk${h?' on':''}" data-${h?'hedit':'done'}="${x.id}" aria-label="${t(x.type==='book'?'markRead':'markSeen')}"><span class="c"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button></div>`).join('')}</div>`;
@@ -512,7 +666,7 @@ function renderWatch(){
   <div class="tools"><div class="chips">${typeChips}</div>
   <button class="tbtn" data-act="sort" aria-label="${t('sort')}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button>
   <button class="tbtn${fCount?' act':''}" data-act="filter" aria-label="${t('filter')}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>${fCount||''}</button></div>
-  ${list}<div class="demo">${t('demo')}</div>`;
+  ${list}`;
 }
 function openSort(){
   const h=wv.view==='hist',cur=h?wv.sortH:wv.sort;
@@ -522,7 +676,7 @@ function openSort(){
 }
 function openFilter(){
   const draw=()=>{
-    $('shB').innerHTML=`<div class="gl">${t('genre')}</div><div class="grp">${Object.keys(GCOL).map(g=>`<button class="li opt${wv.genres.includes(g)?' on':''}" data-fg="${g}"><span>${t('g.'+g)}</span><span class="ck">${CHK}</span></button>`).join('')}</div>
+    $('shB').innerHTML=`<div class="gl">${t('genre')}</div><div class="grp">${[...new Set((wv.view==='hist'?hist:wl).map(e=>byId(e.id)).filter(Boolean).map(gn).filter(Boolean))].sort().map(g=>`<button class="li opt${wv.genres.includes(g)?' on':''}" data-fg="${esc(g)}"><span>${esc(g)}</span><span class="ck">${CHK}</span></button>`).join('')}</div>
     <div style="display:grid;gap:8px;margin-top:16px"><button class="btnp" id="fShow">${t('show',{n:wlItems().length})}</button><button class="btnr" id="fReset">${t('resetF')}</button></div>`;
     $('shB').querySelectorAll('[data-fg]').forEach(b=>b.onclick=()=>{const g=b.dataset.fg;wv.genres=wv.genres.includes(g)?wv.genres.filter(x=>x!==g):[...wv.genres,g];saveWv();renderWatch();draw()});
     $('fShow').onclick=closeSheet;
@@ -535,7 +689,7 @@ function openFilter(){
 function openRate(id,editing){
   const x=byId(id),prev=inHist(id);if(!x)return;
   let val=prev?prev.rating:4;
-  sheet(t('yourRating'),`<div class="rhead"><span class="cov">${poster(x,false)}</span><div><div class="wt">${esc(x.t)}</div><div class="wm">${t(x.type)} · ${fmtLen(x)}</div></div></div>
+  sheet(t('yourRating'),`<div class="rhead"><span class="cov">${poster(x,false)}</span><div><div class="wt">${esc(x.t)}</div><div class="wm">${esc(meta(t(x.type),fmtLen(x)))}</div></div></div>
   <div class="rate"><div class="hint" style="font-size:15px;color:var(--ink)">${t(x.type==='book'?'howRead':'howSeen')}</div>
   <div class="num" id="rNum"></div><div id="rStars"></div>
   <input type="range" id="rRange" min="1" max="5" step="0.1" value="${val}" aria-label="${t('yourRating')}">
@@ -585,7 +739,7 @@ function renderMine(){
   <div class="grp mg" style="margin-top:24px">${mrow('set',t('settings'))}</div>
   <div class="demo" style="text-align:center">${t('version')}</div>`;
 }
-const miniRows=ents=>!ents.length?`<div class="empty">${t('emptyList')}</div>`:`<div class="grp res">${ents.map(({id,added})=>{const x=byId(id);return `<div class="li" data-open="${x.id}" role="button" tabindex="0"><span class="mini">${poster(x,false)}</span><div class="lt">${esc(x.t)}<div class="cap2">${t(x.type)} · ${t('g.'+x.g)} · ${fmtLen(x)}</div><div class="cap2">${ageTxt(added)}</div></div></div>`}).join('')}</div>`;
+const miniRows=ents=>!ents.length?`<div class="empty">${t('emptyList')}</div>`:`<div class="grp res">${ents.map(({id,added})=>{const x=byId(id);return `<div class="li" data-open="${x.id}" role="button" tabindex="0"><span class="mini">${poster(x,false)}</span><div class="lt">${esc(x.t)}<div class="cap2">${esc(meta(t(x.type),gn(x),fmtLen(x)))}</div><div class="cap2">${ageTxt(added)}</div></div></div>`}).join('')}</div>`;
 function openMe(k){
   if(k==='set')return openSettings();
   if(k==='wl'||k==='rl'){const ents=k==='wl'?wlVid():wlBook();
@@ -613,14 +767,17 @@ $('dim').onclick=closeSheet;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1600)};
 
-function openItem(id){
-  const x=byId(id);if(!x)return;
+let curOpen=null;
+function openItem(id,keep){
+  const x=byId(id);if(!x)return;curOpen=id;
   const isB=x.type==='book',inL=inWl(id),hh=inHist(id),fv=isFav(id),no=isNI(id);
   const IC={rate:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',fav:ICO.fav[1],list:ICO.wl[1],
     share:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v8.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V11"/>',
     ni:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>'};
   const act=(k,label,on,fill)=>`<button class="act${on?' on':''}" data-ia="${k}" data-k="${k}"><span class="ab"><svg width="22" height="22" viewBox="0 0 24 24" fill="${on&&fill?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></span>${label}</button>`;
-  sheet(x.t,`<div class="det"><div class="pw">${poster(x)}</div><div><h2>${esc(x.t)}</h2><div class="meta"><span class="tdot" style="background:var(--c-${x.type})"></span>${t(x.type)} · ${x.y}<br>${t('g.'+x.g)} · ${fmtLen(x)}<br>${t('by_'+x.type)} ${esc(x.by)}</div><div style="margin-top:8px">${stars(Math.round(x.r))} <span class="cap2">${x.r.toFixed(1)} · Community</span></div></div></div>
+  const src=x.src==='tm'?'TMDB':x.src==='gb'?'Google Books':'Open Library';
+  const scroll=keep?$('shB').scrollTop:0;
+  sheet(x.t,`<div class="det"><div class="pw">${poster(x)}</div><div><h2>${esc(x.t)}</h2><div class="meta"><span class="tdot" style="background:var(--c-${x.type})"></span>${meta(t(x.type),x.y)}${gn(x)||fmtLen(x)?'<br>'+esc(meta(x.gl,fmtLen(x))):''}${x.by?`<br>${t('by_'+x.type)} ${esc(x.by)}`:''}</div>${x.r?`<div style="margin-top:8px">${starBar(x.r,13)} <span class="cap2">${fmtR(x.r)} · ${src}</span></div>`:''}</div></div>
   ${no?`<div class="nib"><span>${t('niBanner')}</span><button data-ia="ni">${t('undo')}</button></div>`:''}
   <div class="acts">
     ${act('rate',hh?fmtR(hh.rating):t('a_rate'),!!hh,1)}
@@ -630,18 +787,21 @@ function openItem(id){
     ${act('ni',t('a_ni'),no)}
   </div>
   ${hh?`<button class="myr" data-ia="rate"><div class="gl" style="padding:0 0 4px">${t('yourRating')}</div><div>${starBar(hh.rating,18)} <b>${fmtR(hh.rating)}</b> <span class="cap2">· ${t(isB?'read':'seen',{d:fmtDate(hh.done)})}</span></div>${hh.review?`<p>„${esc(hh.review)}“</p>`:''}</button>`:''}
-  <div class="det"><p>${esc(t('desc',{g:t('g.'+x.g),y:x.y}))}</p></div>`);
+  <div class="det desc"><p>${x.desc?esc(x.desc):x.full?`<span class="cap2">${t('noDesc')}</span>`:'<span class="skl"></span><span class="skl"></span><span class="skl s"></span>'}</p></div>
+  ${x.url?`<a class="srcl" href="${esc(x.url)}" target="_blank" rel="noopener">${t('moreAt',{s:src})}</a>`:''}`);
+  $('shB').scrollTop=scroll;
   $('sheet').style.setProperty('--glow',`hsl(${hueOf(x)} 70% 45% / .42)`);
+  if(!x.full)enrich(x).then(e=>{if(e?.full&&curOpen===id&&$('sheet').classList.contains('on')&&$('shT').textContent===x.t){persistItems();openItem(id,true)}});
   $('shB').querySelectorAll('[data-ia]').forEach(b=>b.onclick=async()=>{
     const k=b.dataset.ia;
     if(k==='rate')return openRate(id,!!hh);
     if(k==='fav'){toggleFav(id);if(isFav(id)&&isNI(id))ni=ni.filter(n=>n!==id),store.set('ni',ni)}
     if(k==='list'){inL?wl=wl.filter(w=>w.id!==id):wl.unshift({id,added:now()});if(!inL&&isNI(id))ni=ni.filter(n=>n!==id),store.set('ni',ni);saveWl();toast(inL?t('removed'):t('added'))}
     if(k==='ni'){toggleNI(id)}
-    if(k==='share'){const text=t('shareText',{t:x.t,k:t(x.type),y:x.y,b:x.by});
-      try{if(navigator.share){await navigator.share({title:x.t,text});return}}catch(e){if(e.name==='AbortError')return}
-      try{await navigator.clipboard.writeText(text);toast(t('copied'))}catch(e){toast(t('shareFail'))}return}
-    render();openItem(id);
+    if(k==='share'){const text=t('shareText',{t:x.t,k:t(x.type),y:x.y||'',b:x.by||''}).replace(' ()','').replace(/ von  | by  /,' ');
+      try{if(navigator.share){await navigator.share({title:x.t,text,url:x.url||undefined});return}}catch(e){if(e.name==='AbortError')return}
+      try{await navigator.clipboard.writeText(text+(x.url?' '+x.url:''));toast(t('copied'))}catch(e){toast(t('shareFail'))}return}
+    persistItems();render();openItem(id,true);
   });
 }
 let ni=store.get('ni',[]);
@@ -649,23 +809,27 @@ const isNI=id=>ni.includes(id);
 function toggleNI(id){
   if(isNI(id)){ni=ni.filter(n=>n!==id);toast(t('niOff'))}
   else{ni=[id,...ni];wl=wl.filter(w=>w.id!==id);fav=fav.filter(f=>f!==id);saveWl();store.set('fav',fav);toast(t('niOn'))}
-  store.set('ni',ni);
+  store.set('ni',ni);persistItems();
 }
-const listRows=arr=>`<div class="grp res">${arr.map(x=>`<div class="li" data-open="${x.id}" role="button" tabindex="0"><span class="mini">${poster(x,false)}</span><div class="lt">${esc(x.t)}<div class="cap2">${t(x.type)} · ${t('g.'+x.g)} · ${x.y}</div></div><span class="cap2">${star1}${x.r.toFixed(1)}</span></div>`).join('')}</div>`;
+const listRows=arr=>`<div class="grp res">${arr.map(x=>`<div class="li" data-open="${x.id}" role="button" tabindex="0"><span class="mini">${poster(x,false)}</span><div class="lt">${esc(x.t)}<div class="cap2"><span class="tdot" style="background:var(--c-${x.type})"></span>${esc(meta(t(x.type),x.by&&x.type==='book'?x.by:gn(x),x.y))}</div></div>${x.r?`<span class="cap2">${star1}${fmtR(x.r)}</span>`:''}</div>`).join('')}</div>`;
 
 /* ---------- Einstellungen & Startseite bearbeiten ---------- */
 function openSettings(){
   sheet(t('settings'),`<div class="gl">${t('profileSec')}</div><div class="grp"><label class="li"><span style="width:5em">${t('profileName')}</span><input class="inp" id="pName" style="background:none;padding:0;flex:1" maxlength="30" placeholder="${t('you')}" value="${esc(myName)}"></label></div>
   <div class="gl">${t('appearance')}</div><div class="seg" id="segT">${['dark','light','system'].map(k=>`<button data-th="${k}" class="${theme===k?'on':''}">${t(k==='dark'?'themeDark':k==='light'?'themeLight':'themeSys')}</button>`).join('')}</div>
   <div class="gl">${t('language')}</div><div class="seg" id="seg">${['auto','de','en'].map(k=>`<button data-lang="${k}" class="${langPref===k?'on':''}">${k==='auto'?t('auto'):k==='de'?'Deutsch':'English'}</button>`).join('')}</div>
+  <div class="gl">${t('dataSrc')}</div><div class="grp"><label class="li"><span style="width:5em">TMDB</span><input class="inp" id="tmKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="background:none;padding:0;flex:1" placeholder="${t('keyPh')}" value="${esc(tmdbKey)}"></label></div>
+  <div class="gf">${t('keyHelp')} <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org/settings/api</a></div>
   <div class="gl">${t('home')}</div><div class="grp"><button class="li opt" id="goEdit" style="width:100%"><span>${t('customize')}</span>${CHEV}</button></div>
   <div class="gl">${t('dataSec')}</div><div class="grp"><button class="li" id="resetAll" style="width:100%;color:var(--red)">${t('resetData')}</button></div>
-  <div class="gf" style="text-align:center;margin-top:12px">${t('version')}</div>`);
+  <div class="gf" style="margin-top:16px">${t('attr')}</div>
+  <div class="gf" style="text-align:center;margin-top:4px">${t('version')}</div>`);
+  $('tmKey').onchange=e=>{tmdbKey=e.target.value.trim();store.set('tmdb',tmdbKey);resetData();toast(t('saved'));render()};
   $('segT').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;theme=b.dataset.th;store.set('theme',theme);applyTheme();openSettings()};
   $('pName').oninput=e=>{myName=e.target.value.trim();store.set('name',myName);if(tab==='mine')render()};
   $('resetAll').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('resetSure');return}
     try{Object.keys(localStorage).filter(k=>k.startsWith('mh_')).forEach(k=>localStorage.removeItem(k))}catch(_){}location.hash='';location.reload()};
-  $('seg').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;langPref=b.dataset.lang;store.set('lang',langPref);L=langPref==='auto'?sysLang():langPref;render();openSettings()};
+  $('seg').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;langPref=b.dataset.lang;store.set('lang',langPref);L=langPref==='auto'?sysLang():langPref;resetData();render();openSettings()};
   $('goEdit').onclick=openEdit;
 }
 function openEdit(){
@@ -682,12 +846,33 @@ function openEdit(){
 }
 
 /* ---------- Suche ---------- */
-let filt='all';
+let filt='all',sTimer=null,sSeq=0;
+const SR={q:'',items:null,state:null};
+const chipsHTML=()=>`<div class="chips">${['all','movie','series','book'].map(k=>`<button data-filt="${k}" class="${filt===k?'on':''}">${k==='all'?t('all'):k==='movie'?t('movies'):k==='series'?t('seriesP'):t('books')}</button>`).join('')}</div>`;
+function drawSearch(){
+  const q=$('q').value.trim();let body;
+  if(q.length<2)body=`<div class="empty">${t('searchHint')}</div>`;
+  else if(SR.items==='loading'||SR.q!==q)body=skelList();
+  else{const res=(SR.items||[]).filter(x=>filt==='all'||x.type===filt);
+    body=(SR.state&&filt!=='book'?stateCard(SR.state):'')+(res.length?`<div class="gl" style="padding-left:0">${t('results')} · ${res.length}</div>${listRows(res)}`:`<div class="empty">${esc(t('noRes',{q}))}</div>`)}
+  $('main').innerHTML=`<div style="padding:8px 16px">${chipsHTML()}${body}</div>`;
+}
 function doSearch(){
-  const q=$('q').value.trim().toLowerCase();
-  const uniq=[...new Map(ALL.map(x=>[x.t,x])).values()];
-  const res=uniq.filter(x=>(filt==='all'||x.type===filt)&&(!q||x.t.toLowerCase().includes(q)||x.by.toLowerCase().includes(q)||t('g.'+x.g).toLowerCase().includes(q)||x.ean===q));
-  $('main').innerHTML=`<div style="padding:8px 16px"><div class="chips">${['all','movie','series','book'].map(k=>`<button data-filt="${k}" class="${filt===k?'on':''}">${k==='all'?t('all'):k==='movie'?t('movies'):k==='series'?t('seriesP'):t('books')}</button>`).join('')}</div>${res.length?`<div class="gl" style="padding-left:0">${t('results')} · ${res.length}</div>${listRows(res)}`:`<div class="empty">${esc(t('noRes',{q:$('q').value}))}</div>`}</div>`;
+  const q=$('q').value.trim();clearTimeout(sTimer);
+  if(q.length<2||(q===SR.q&&SR.items&&SR.items!=='loading'))return drawSearch();
+  SR.items='loading';drawSearch();
+  sTimer=setTimeout(async()=>{
+    const my=++sSeq,isbn=q.replace(/[-\s]/g,'');
+    const isIsbn=/^97[89]\d{10}$/.test(isbn);
+    const [a,b]=await Promise.allSettled([isIsbn?Promise.resolve({results:[]}):tmL('/search/multi',{query:q,include_adult:'false'},{persist:false}),
+      isIsbn?bookByIsbn(isbn).then(x=>x?[x]:[]):searchBooks(q)]);
+    if(my!==sSeq)return;
+    const mv=(a.value?.results||[]).filter(r=>(r.media_type==='movie'||r.media_type==='tv')).map(r=>fromTm(r)).filter(Boolean),bk=(b.value||[]);
+    const out=[];for(let i=0;i<Math.max(mv.length,bk.length);i++){if(mv[2*i])out.push(mv[2*i]);if(mv[2*i+1])out.push(mv[2*i+1]);if(bk[i])out.push(bk[i])}
+    out.push(...mv.slice(2*bk.length).filter(x=>!out.includes(x)));
+    SR.q=q;SR.items=out;SR.state=a.status==='rejected'?errOf(a.reason):null;
+    if(document.body.classList.contains('searching'))drawSearch();
+  },350);
 }
 $('q').addEventListener('focus',()=>{if(tab!=='watch'){document.body.classList.add('searching');doSearch()}});
 $('q').addEventListener('input',()=>{$('sf').classList.toggle('has',!!$('q').value);tab==='watch'?renderWatch():doSearch()});
@@ -696,33 +881,47 @@ $('clrBtn').onclick=e=>{e.preventDefault();$('q').value='';$('sf').classList.rem
 $('cancelBtn').onclick=()=>{$('q').value='';filt='all';document.body.classList.remove('searching');$('q').blur();render()};
 
 /* ---------- Barcode-Scan ---------- */
-const demoCodes=ALL.filter(x=>x.ean);
 function openScan(){
-  sheet(t('scanT'),`<div class="scanbox"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg><div style="font-size:15px;color:var(--ink2);margin-bottom:14px">${t('scanInfo')}</div><button class="btnp" id="camBtn">${t('scanBtn')}</button><div class="cam" id="camBox" hidden></div></div>
-  <div class="msg" id="scanMsg"></div>
+  sheet(t('scanT'),`<div class="scanbox"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg><div style="font-size:15px;color:var(--ink2);margin-bottom:14px">${t('scanInfo')}</div><button class="btnp" id="camBtn">${t('scanBtn')}</button><div class="cam" id="camBox" hidden></div><button class="btnr" id="photoBtn" style="margin-top:6px;color:var(--blue)">${t('scanPhoto')}</button></div>
+  <div class="msg" id="scanMsg" aria-live="polite"></div><div id="scanRes"></div>
   <div class="gl" style="padding-left:0">${t('scanManual')}</div>
-  <form id="eanForm" style="display:flex;gap:8px"><input class="inp" id="eanIn" inputmode="numeric" placeholder="978…"><button class="btns" style="width:auto;padding:0 16px;height:44px">${t('scanGo')}</button></form>
-  <div class="gl" style="padding-left:0">${t('scanDemo')}</div><div class="grp">${demoCodes.map(x=>`<button class="li" style="width:100%;text-align:left" data-code="${x.ean}"><span class="lt">${x.ean}<div class="cap2">${x.type==='book'?'ISBN':t('dvd')} · ${esc(x.t)}</div></span></button>`).join('')}</div>`,{right:t('close')});
-  $('camBtn').onclick=async()=>{
-    const box=$('camBox'),m=$('scanMsg');
-    if(!navigator.mediaDevices?.getUserMedia)return $('camIn').click();
-    try{
-      m.textContent=t('scanLive');const Z=await loadZX();
-      const hints=new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A]]]);
-      scanner=new Z.BrowserMultiFormatReader(hints,300);
-      box.innerHTML='<video id="camV" playsinline muted autoplay></video><span class="aim"></span>';box.hidden=false;$('camBtn').hidden=true;
-      await scanner.decodeFromConstraints({video:{facingMode:'environment'}},$('camV'),(r)=>{if(r){const c=r.getText();stopScan();navigator.vibrate?.(30);handleCode(c)}});
-    }catch(err){stopScan();m.textContent='';$('camIn').click()}
-  };
+  <form id="eanForm" style="display:flex;gap:8px"><input class="inp" id="eanIn" inputmode="numeric" autocomplete="off" placeholder="ISBN / EAN"><button class="btns" style="width:auto;padding:0 16px;height:44px">${t('scanGo')}</button></form>`,{right:t('close')});
+  $('photoBtn').onclick=()=>$('camIn').click();
+  $('camBtn').onclick=startLive;
   $('eanForm').onsubmit=e=>{e.preventDefault();handleCode($('eanIn').value.replace(/\D/g,''))};
-  $('shB').querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>handleCode(b.dataset.code));
+  if(store.get('camOk',false))startLive();
 }
-function handleCode(c){
-  if(!c)return;stopScan();const x=ALL.find(i=>i.ean===c);
-  if(x){toast(t('scanFound')+' '+x.t);openItem(x.id)}else{const m=$('scanMsg');if(m)m.textContent=t('scanUnknown',{c})}
+async function startLive(){
+  const box=$('camBox'),m=$('scanMsg');
+  if(!navigator.mediaDevices?.getUserMedia){m.textContent=t('scanNoCam');return $('camIn').click()}
+  try{
+    m.textContent=t('scanStarting');$('scanRes').innerHTML='';const Z=await loadZX();
+    const hints=new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]],[Z.DecodeHintType.TRY_HARDER,true]]);
+    scanner=new Z.BrowserMultiFormatReader(hints,120);
+    box.innerHTML='<video id="camV" playsinline muted autoplay></video><span class="aim"></span>';box.hidden=false;$('camBtn').hidden=true;
+    let last='',hits=0;
+    await scanner.decodeFromConstraints({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}},$('camV'),r=>{
+      if(!r)return;const c=r.getText();
+      if(c===last)hits++;else{last=c;hits=1}
+      if(hits>=2&&validEan(c)){stopScan();navigator.vibrate?.(40);handleCode(c)}});
+    store.set('camOk',true);m.textContent=t('scanLive');
+  }catch(err){stopScan();store.set('camOk',false);m.textContent=err?.name==='NotAllowedError'?t('scanDenied'):t('scanNoCam')}
+}
+const validEan=c=>{if(!/^\d{8}$|^\d{12,13}$/.test(c))return false;const d=c.padStart(13,'0').split('').map(Number);
+  const s=d.slice(0,12).reduce((a,v,i)=>a+v*(i%2?3:1),0);return (10-s%10)%10===d[12]};
+async function handleCode(c){
+  if(!c)return;stopScan();const m=$('scanMsg'),res=$('scanRes');
+  if(m)m.textContent=t('lookup',{c});if(res)res.innerHTML=skelList(2);
+  const isBook=/^97[89]\d{10}$/.test(c);
+  try{
+    if(isBook){const x=await bookByIsbn(c);if(x){if(res)res.innerHTML='';if(m)m.textContent='';toast(t('scanFound')+' '+x.t);return openItem(x.id)}}
+    else{const r=await dvdByEan(c);
+      if(r&&r.items.length){if(m)m.textContent=t('scanDvd',{x:r.raw});if(res)res.innerHTML=listRows(r.items);return}}
+  }catch(e){if(['nokey','badkey'].includes(e?.message)&&res){res.innerHTML=stateCard(e.message);if(m)m.textContent='';return}}
+  if(res)res.innerHTML='';if(m)m.innerHTML=`${esc(t(isBook?'scanUnknownB':'scanUnknown',{c}))} <button class="lnk" data-act="titlesearch">${t('scanTitleSearch')}</button>`;
 }
 let zx=null;
-const loadZX=()=>zx||(zx=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=()=>res(window.ZXing);s.onerror=rej;document.head.appendChild(s)}));
+const loadZX=()=>zx||(zx=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=()=>res(window.ZXing);s.onerror=()=>{zx=null;rej(new Error('zxing'))};document.head.appendChild(s)}));
 $('camIn').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   const m=$('scanMsg');m.textContent=t('scanning');const url=URL.createObjectURL(f);
@@ -739,7 +938,6 @@ $('camIn').onchange=async e=>{
 document.addEventListener('click',e=>{
   const g=s=>e.target.closest(s);let b;
   if(e.target.closest('#sheet'))return;
-  if(b=g('[data-like]')){const i=+b.dataset.like;likes.has(i)?likes.delete(i):likes.add(i);store.set('likes',[...likes]);render();return}
   if(b=g('[data-done]')){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),900);return openRate(b.dataset.done,false)}
   if(b=g('[data-hedit]'))return openRate(b.dataset.hedit,true);
   if(b=g('[data-open]'))return openItem(b.dataset.open);
@@ -748,12 +946,15 @@ document.addEventListener('click',e=>{
   if(b=g('[data-wview]')){wv.view=b.dataset.wview;saveWv();return renderWatch()}
   if(b=g('[data-wtype]')){wv.type=b.dataset.wtype;saveWv();return renderWatch()}
   if(b=g('[data-me]'))return openMe(b.dataset.me);
-  if(b=g('[data-act]')){const a=b.dataset.act;return a==='edit'?openEdit():a==='sort'?openSort():openFilter()}
-  if(b=g('[data-genre]')){const k=b.dataset.genre;const arr=[...new Map(ALL.filter(x=>x.g===k&&!isNI(x.id)).map(x=>[x.t,x])).values()];return sheet(t('g.'+k),`<div class="gf" style="padding-left:0">${t('g_count',{n:arr.length})}</div>`+listRows(arr))}
-  if(b=g('[data-flist]')){const f=FLISTS.find(l=>l[0]===b.dataset.flist);return sheet(`${f[0]} · ${t(f[1])}`,listRows(f[2].map(byId)))}
-  if(b=g('[data-more]')){const k=b.dataset.more,src={topMovies:MOV,topSeries:SER,topBooks:BOO,cinema:CIN,releases:REL}[k];return sheet(t('s_'+k),listRows(src))}
+  if(b=g('[data-act]')){const a=b.dataset.act;return a==='edit'?openEdit():a==='sort'?openSort():a==='key'?openKey():a==='retry'?(loadHome(true),render()):a==='scan'?openScan():openFilter()}
+  if(b=g('[data-genre]'))return openGenre(b.dataset.genre);
+  if(b=g('[data-more]')){const k=b.dataset.more;if(Array.isArray(D[k]))return sheet(t('s_'+k),listRows(D[k]))}
 });
-$('shB').addEventListener('click',e=>{let b=e.target.closest('.res [data-open]');if(b)return openItem(b.dataset.open);b=e.target.closest('[data-hedit]');if(b)openRate(b.dataset.hedit,true)});
+$('shB').addEventListener('click',e=>{let b=e.target.closest('.res [data-open]');if(b)return openItem(b.dataset.open);b=e.target.closest('[data-hedit]');if(b)return openRate(b.dataset.hedit,true);
+  b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='key')return openKey();
+  if(a==='titlesearch'){closeSheet();tab='home';history.replaceState(null,'','#home');render();$('q').focus()}});
+function openKey(){openSettings();setTimeout(()=>{const k=$('tmKey');if(k){k.scrollIntoView({block:'center'});k.focus()}},350)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.li[data-open]'))openItem(e.target.dataset.open)});
 $('gearBtn').onclick=openSettings;
 $('scanBtn').onclick=e=>{e.preventDefault();openScan()};
