@@ -337,7 +337,7 @@ me_watched:'Gesehen',me_read:'Gelesen',me_avg:'Ø Bewertung',me_reviews:'Rezensi
 keyTitle:'TMDB verbinden',keyText:'Für Filme und Serien braucht Plotted. einen kostenlosen TMDB-Schlüssel. Bücher funktionieren schon.',keyBtn:'Schlüssel eintragen',badKeyTitle:'TMDB-Schlüssel funktioniert nicht',badKeyText:'Prüfe den Schlüssel in den Einstellungen. Du kannst den kurzen API Key oder den langen Read Access Token nehmen.',
 loadErr:'Konnte gerade nicht geladen werden. Bist du online?',retry:'Erneut versuchen',noDesc:'Keine Beschreibung vorhanden.',moreAt:'Mehr bei {s} ↗',searchHint:'Suche nach Filmen, Serien, Büchern, Autor:innen oder ISBN.',
 actEmptyT:'Willkommen bei Plotted.',actEmpty:'Suche oben nach einem Titel oder scanne den Barcode eines Buchs oder einer DVD, um deine Liste zu starten.',a_y_added:'Auf die Watchlist gesetzt',a_y_addedR:'Auf die Leseliste gesetzt',
-dataSrc:'Datenquellen',keyPh:'TMDB API-Schlüssel',keyHelp:'Kostenlos erhältlich unter',attrShort:'Daten: TMDB, Google Books, Open Library',
+dataSrc:'Datenquellen',keyPh:'TMDB API-Schlüssel',keyHelp:'Kostenlos erhältlich unter',gbPh:'Google-Books-Schlüssel (optional)',gbHelp:'Optional: bessere Treffer für deutsche Bücher. Ohne Schlüssel nutzt Plotted. Open Library.',attrShort:'Daten: TMDB, Open Library',
 attr:'Film- und Seriendaten von TMDB. Diese App nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. Buchdaten von Google Books und Open Library.',
 scanPhoto:'Stattdessen ein Foto aufnehmen',scanStarting:'Kamera startet …',scanNoCam:'Live-Kamera nicht verfügbar. Nimm ein Foto vom Barcode auf.',scanDenied:'Kein Kamerazugriff. Erlaube ihn in den iPhone-Einstellungen unter Safari → Kamera, oder nimm ein Foto auf.',
 lookup:'Code {c} erkannt, suche Titel …',scanDvd:'Gefunden: „{x}“. Welcher Titel ist es?',scanUnknownB:'Zur ISBN {c} wurde kein Buch gefunden.',scanTitleSearch:'Nach Titel suchen',pl_seen:'{n} gesehen',pl_read:'{n} gelesen',pl_avg:'Ø {v}',pl_rev:'{n} Rezensionen',themeDark:'Dunkel',themeLight:'Hell',themeSys:'Wie iPhone',a_rate:'Bewerten',a_fav:'Favorit',a_share:'Teilen',a_ni:'Kein Interesse',niOn:'Wird dir nicht mehr empfohlen',niOff:'Wieder sichtbar',niBanner:'Als „nicht interessiert“ markiert. Wird dir nicht mehr empfohlen.',undo:'Rückgängig',copied:'In die Zwischenablage kopiert',shareFail:'Teilen ist hier nicht möglich',shareText:'Schau dir „{t}“ an – {k} von {b} ({y}). Entdeckt auf Plotted.',niList:'Nicht interessiert',emptyNi:'Du hast keine Titel ausgeblendet.',niFoot:'Diese Titel tauchen nicht mehr in „Für dich“, Kino, Neuerscheinungen und Genres auf. Tippe einen an, um das rückgängig zu machen.',
@@ -371,7 +371,7 @@ me_watched:'Watched',me_read:'Read',me_avg:'Avg. rating',me_reviews:'Reviews',my
 keyTitle:'Connect TMDB',keyText:'Plotted. needs a free TMDB key for movies and shows. Books already work.',keyBtn:'Enter key',badKeyTitle:'TMDB key doesn’t work',badKeyText:'Check the key in Settings. Both the short API key and the long read access token work.',
 loadErr:'Couldn’t load right now. Are you online?',retry:'Try again',noDesc:'No description available.',moreAt:'More on {s} ↗',searchHint:'Search movies, shows, books, authors or ISBN.',
 actEmptyT:'Welcome to Plotted.',actEmpty:'Search for a title above or scan the barcode on a book or DVD to start your list.',a_y_added:'Added to Watchlist',a_y_addedR:'Added to Reading List',
-dataSrc:'Data sources',keyPh:'TMDB API key',keyHelp:'Get one for free at',attrShort:'Data: TMDB, Google Books, Open Library',
+dataSrc:'Data sources',keyPh:'TMDB API key',keyHelp:'Get one for free at',gbPh:'Google Books key (optional)',gbHelp:'Optional: better results for German books. Without a key Plotted. uses Open Library.',attrShort:'Data: TMDB, Open Library',
 attr:'Movie and TV data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Book data from Google Books and Open Library.',
 scanPhoto:'Take a photo instead',scanStarting:'Starting camera …',scanNoCam:'Live camera unavailable. Take a photo of the barcode instead.',scanDenied:'No camera access. Allow it in iPhone Settings → Safari → Camera, or take a photo.',
 lookup:'Code {c} detected, looking it up …',scanDvd:'Found: “{x}”. Which title is it?',scanUnknownB:'No book found for ISBN {c}.',scanTitleSearch:'Search by title',pl_seen:'{n} watched',pl_read:'{n} read',pl_avg:'avg {v}',pl_rev:'{n} reviews',themeDark:'Dark',themeLight:'Light',themeSys:'Match iPhone',a_rate:'Rate',a_fav:'Favorite',a_share:'Share',a_ni:'Not Interested',niOn:'Won’t be recommended anymore',niOff:'Visible again',niBanner:'Marked as not interested. It won’t be recommended to you.',undo:'Undo',copied:'Copied to clipboard',shareFail:'Sharing isn’t available here',shareText:'Check out “{t}” – {k} by {b} ({y}). Found on Plotted.',niList:'Not Interested',emptyNi:'You haven’t hidden any titles.',niFoot:'These titles no longer appear in For You, theaters, new releases and genres. Tap one to undo.',
@@ -446,6 +446,8 @@ const fromTm=(r,kind)=>{if(!r)return null;const tv=kind?kind==='tv':r.media_type
 
 /* Bücher */
 const GB='https://www.googleapis.com/books/v1/volumes';
+let gbKey=store.get('gbkey','');
+const gbk=()=>gbKey?'&key='+encodeURIComponent(gbKey):'';
 const olCover=isbn=>`https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`;
 const fromGb=v=>{const i=v?.volumeInfo;if(!i)return null;
   const isbn=(i.industryIdentifiers||[]).find(x=>x.type==='ISBN_13')?.identifier||null;
@@ -461,13 +463,13 @@ const fromOl=w=>{if(!w?.key)return null;
 const fromOlSubj=w=>fromOl({key:w.key,title:w.title,author_name:(w.authors||[]).map(a=>a.name),cover_i:w.cover_id,first_publish_year:w.first_publish_year,subject:w.subject});
 const OLF='key,title,author_name,first_publish_year,cover_i,number_of_pages_median,subject,ratings_average,ratings_count,isbn';
 async function searchBooks(q,n=15){
-  try{const d=await getJSON(`${GB}?q=${encodeURIComponent(q)}&maxResults=${n}&printType=books`,{persist:false});
+  if(gbKey)try{const d=await getJSON(`${GB}?q=${encodeURIComponent(q)}&maxResults=${n}&printType=books${gbk()}`,{persist:false});
     const r=(d.items||[]).map(fromGb).filter(Boolean);if(r.length)return r}catch(_){}
-  const d=await getJSON(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=${n}&fields=${OLF}`,{persist:false});
+  const d=await getJSON(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=${n}&lang=${L}&fields=${OLF}`,{persist:false});
   return (d.docs||[]).map(fromOl).filter(Boolean);
 }
 async function bookByIsbn(isbn){
-  try{const d=await getJSON(`${GB}?q=isbn:${isbn}`,{persist:false});const x=fromGb((d.items||[])[0]);if(x)return x}catch(_){}
+  if(gbKey)try{const d=await getJSON(`${GB}?q=isbn:${isbn}${gbk()}`,{persist:false});const x=fromGb((d.items||[])[0]);if(x)return x}catch(_){}
   const d=await getJSON(`https://openlibrary.org/search.json?isbn=${isbn}&fields=${OLF}`,{persist:false});
   const x=fromOl((d.docs||[])[0]);if(x&&!x.img)x.img=olCover(isbn);return x;
 }
@@ -483,7 +485,7 @@ async function enrich(x){
       return reg({id:x.id,t:x.t,full:1,by,gl:(d.genres||[]).map(g=>g.name).slice(0,2).join(', '),min:tv?((d.number_of_episodes||0)*((d.episode_run_time||[])[0]||45)||null):(d.runtime||null),sea:d.number_of_seasons||null,eps:d.number_of_episodes||null,
         recs:(d.recommendations?.results||[]).slice(0,10).map(r=>fromTm(r,tv?'tv':'movie')?.id).filter(Boolean),url:`https://www.themoviedb.org/${tv?'tv':'movie'}/${x.tid}`});
     }
-    if(x.src==='gb'){const v=await getJSON(`${GB}/${x.id.slice(3)}`,{ttl:7*DAY});const b=fromGb(v);
+    if(x.src==='gb'){const v=await getJSON(`${GB}/${x.id.slice(3)}?x=1${gbk()}`,{ttl:7*DAY});const b=fromGb(v);
       return reg({id:x.id,t:x.t,full:1,url:v.volumeInfo?.canonicalVolumeLink||v.volumeInfo?.infoLink,img:b?.img&&!b.img.includes('openlibrary')?b.img:x.img})}
     if(x.src==='ol'){const w=await getJSON(`https://openlibrary.org/works/${x.id.slice(3)}.json`,{ttl:7*DAY});
       const d=typeof w.description==='string'?w.description:w.description?.value;
@@ -581,8 +583,8 @@ const LOAD={
     const [mv,tv,bk]=await Promise.allSettled([
       tmL('/discover/movie',{region:'DE','release_date.gte':ymd(new Date(now()-60*DAY)),'release_date.lte':ymd(new Date()),with_release_type:'4|5',sort_by:'popularity.desc'}),
       tmL('/tv/on_the_air'),
-      getJSON(`${GB}?q=subject:fiction&orderBy=newest&langRestrict=${L}&maxResults=20&printType=books`)]);
-    const a=(mv.value?.results||[]).map(r=>fromTm(r,'movie')),b=(tv.value?.results||[]).map(r=>fromTm(r,'tv')),c=(bk.value?.items||[]).map(fromGb).filter(x=>x&&x.img&&!x.img.includes('openlibrary'));
+      newBooks()]);
+    const a=(mv.value?.results||[]).map(r=>fromTm(r,'movie')),b=(tv.value?.results||[]).map(r=>fromTm(r,'tv')),c=bk.value||[];
     const out=[];for(let i=0;i<6;i++)[a[i],b[i],c[i]].forEach(x=>x&&out.push(x));
     if(!out.length)throw mv.reason||new Error('err');return out},
   forYou:async()=>{
@@ -599,6 +601,11 @@ const LOAD={
       if(!out.length)throw m.reason||new Error('err')}
     return out}
 };
+async function newBooks(){
+  const y=new Date().getFullYear(),q=l=>getJSON(`https://openlibrary.org/search.json?q=${encodeURIComponent(`first_publish_year:[${y-1} TO ${y}]`+(l?' language:'+l:''))}&sort=trending&limit=20&lang=${L}&fields=${OLF}`);
+  let r=L==='de'?((await q('ger').catch(()=>({}))).docs||[]).map(fromOl).filter(x=>x&&x.img):[];
+  if(r.length<4)r=((await q('')).docs||[]).map(fromOl).filter(x=>x&&x.img);
+  return r.slice(0,8)}
 function loadHome(force){for(const k in LOAD)if(force||D[k]===undefined||isState(D[k]))loadSec(k,LOAD[k])}
 function resetData(){for(const k in D)delete D[k];for(const k in MEM)delete MEM[k];GENP=null}
 
@@ -820,10 +827,13 @@ function openSettings(){
   <div class="gl">${t('language')}</div><div class="seg" id="seg">${['auto','de','en'].map(k=>`<button data-lang="${k}" class="${langPref===k?'on':''}">${k==='auto'?t('auto'):k==='de'?'Deutsch':'English'}</button>`).join('')}</div>
   <div class="gl">${t('dataSrc')}</div><div class="grp"><label class="li"><span style="width:5em">TMDB</span><input class="inp" id="tmKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="background:none;padding:0;flex:1" placeholder="${t('keyPh')}" value="${esc(tmdbKey)}"></label></div>
   <div class="gf">${t('keyHelp')} <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org/settings/api</a></div>
+  <div class="grp"><label class="li"><span style="width:5em">Google</span><input class="inp" id="gbKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" style="background:none;padding:0;flex:1" placeholder="${t('gbPh')}" value="${esc(gbKey)}"></label></div>
+  <div class="gf">${t('gbHelp')}</div>
   <div class="gl">${t('home')}</div><div class="grp"><button class="li opt" id="goEdit" style="width:100%"><span>${t('customize')}</span>${CHEV}</button></div>
   <div class="gl">${t('dataSec')}</div><div class="grp"><button class="li" id="resetAll" style="width:100%;color:var(--red)">${t('resetData')}</button></div>
   <div class="gf" style="margin-top:16px">${t('attr')}</div>
   <div class="gf" style="text-align:center;margin-top:4px">${t('version')}</div>`);
+  $('gbKey').onchange=e=>{gbKey=e.target.value.trim();store.set('gbkey',gbKey);resetData();toast(t('saved'))};
   $('tmKey').onchange=e=>{tmdbKey=e.target.value.trim();store.set('tmdb',tmdbKey);resetData();toast(t('saved'));render()};
   $('segT').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;theme=b.dataset.th;store.set('theme',theme);applyTheme();openSettings()};
   $('pName').oninput=e=>{myName=e.target.value.trim();store.set('name',myName);if(tab==='mine')render()};
